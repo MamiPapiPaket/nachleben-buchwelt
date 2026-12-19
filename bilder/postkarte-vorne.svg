@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f6ead9"/>
+  <text x="44" y="58" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#2a0530">POST AUS NACHLEBEN</text>
+  <g font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1" fill="#2a0530">
+    <text x="42" y="170">Er hatte</text><text x="42" y="222">einen Tag</text><text x="42" y="274">eingemacht.</text>
+  </g>
+  <text x="44" y="356" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#2a0530">Lou A. Probsthayn / TELL Verlag</text>
+  <g transform="translate(398 62) scale(1.45)">
+    <rect x="22" y="6" width="76" height="20" rx="4" fill="#3a033c"/>
+    <g stroke="#eed1b5" stroke-width="1.4"><line x1="32" y1="11" x2="32" y2="21"/><line x1="41" y1="11" x2="41" y2="21"/><line x1="50" y1="11" x2="50" y2="21"/><line x1="59" y1="11" x2="59" y2="21"/><line x1="68" y1="11" x2="68" y2="21"/><line x1="77" y1="11" x2="77" y2="21"/><line x1="86" y1="11" x2="86" y2="21"/></g>
+    <path d="M30 26v8c0 6-10 9-10 18v96c0 9 7 16 16 16h48c9 0 16-7 16-16V52c0-9-10-12-10-18v-8" fill="none" stroke="#3a033c" stroke-width="2.2"/>
+    <circle cx="60" cy="96" r="20" fill="#fafc0b" stroke="#d9c400" stroke-width="1"/>
+    <g stroke="#a438c8" stroke-width="1.6" stroke-linecap="round"><line x1="60" y1="64" x2="60" y2="70"/><line x1="60" y1="122" x2="60" y2="128"/><line x1="28" y1="96" x2="34" y2="96"/><line x1="86" y1="96" x2="92" y2="96"/><line x1="37" y1="73" x2="41.5" y2="77.5"/><line x1="78.5" y1="114.5" x2="83" y2="119"/><line x1="37" y1="119" x2="41.5" y2="114.5"/><line x1="78.5" y1="77.5" x2="83" y2="73"/></g>
+  </g>
+</svg>
