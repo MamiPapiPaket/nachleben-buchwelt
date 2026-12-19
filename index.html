@@ -351,13 +351,25 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 
 .post{margin-top:clamp(80px,10vw,140px);display:grid;grid-template-columns:auto 1fr;gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(30px,4vw,56px);border-radius:8px;background:linear-gradient(135deg,rgba(129,28,160,.35),rgba(58,3,60,.4));border:1px solid var(--rand)}
 @media (max-width:760px){.post{grid-template-columns:1fr}}
-.post-stapel{position:relative;width:180px;height:180px}
-.post-stapel div{position:absolute;inset:0;background:var(--gelb);box-shadow:0 10px 24px rgba(0,0,0,.4);padding:20px 18px;color:#2a0530}
-.post-stapel div:nth-child(1){transform:rotate(-8deg) translate(-8px,6px);background:#e5e70a}
-.post-stapel div:nth-child(2){transform:rotate(5deg) translate(6px,-2px);background:#eef00b}
-.post-stapel div:nth-child(3){transform:rotate(-1deg)}
-.post-stapel b{display:block;font-size:22px;font-weight:700;line-height:1}
-.post-stapel span{display:block;margin-top:8px;font-size:13px;line-height:1.35}
+.umschlag{position:relative;width:250px;height:270px;flex:none}
+.umschlag .u-hinten{position:absolute;left:0;right:0;bottom:0;height:165px;background:#e6c9a8;border-radius:3px;box-shadow:0 18px 34px rgba(0,0,0,.45)}
+.umschlag .u-hinten::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:92px;background:#dcbc98;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.umschlag .u-zettel{position:absolute;left:46px;bottom:40px;width:158px;aspect-ratio:1;padding:16px 15px;background:linear-gradient(175deg,#fbdc63 0%,#fde57f 22%,#feeb94 100%);color:#22182a;box-shadow:0 6px 14px rgba(0,0,0,.3);transform:rotate(-4deg) translateY(30px);transition:transform 1.1s cubic-bezier(.2,.8,.3,1) .3s;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
+.post.da .umschlag .u-zettel{transform:rotate(-4deg) translateY(-34px)}
+.post:hover .umschlag .u-zettel{transform:rotate(-2deg) translateY(-48px)}
+.u-zettel .lx{display:block;font-size:9px;font-weight:700;letter-spacing:.24em;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid rgba(34,24,42,.35)}
+.u-zettel .u-wort{display:block;width:78%;height:17px;border-radius:9px;background:#3a1c3c;opacity:.75;filter:blur(3.5px)}
+.u-zettel .u-art{display:block;width:34%;height:8px;margin:9px 0 14px;border-radius:4px;background:#3a1c3c;opacity:.45;filter:blur(2.5px)}
+.u-zettel .u-zeile{display:block;width:92%;height:7px;margin-bottom:8px;border-radius:4px;background:#3a1c3c;opacity:.35;filter:blur(2.5px)}
+.u-zettel .u-zeile.kurz{width:60%}
+.umschlag .u-vorne{position:absolute;left:0;right:0;bottom:0;height:165px;border-radius:3px;background:linear-gradient(160deg,#f3dcbf,#ead0b0);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.umschlag .u-vorne::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,rgba(90,50,40,.18) 50%,transparent 50.6%),linear-gradient(to bottom left,transparent 49.6%,rgba(90,50,40,.18) 50%,transparent 50.6%)}
+.umschlag .u-marke{position:absolute;right:18px;bottom:18px;width:40px;height:48px;background:var(--lila-dunkel);border:4px solid #f6ead9;outline:1.5px dashed rgba(90,50,40,.35);outline-offset:2px;transform:rotate(4deg)}
+.umschlag .u-marke::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--gelb);box-shadow:0 0 10px rgba(250,252,11,.6)}
+.umschlag .u-zeilen{position:absolute;left:34px;bottom:30px;width:120px}
+.umschlag .u-zeilen i{display:block;height:1.5px;margin-top:11px;background:rgba(90,50,40,.3)}
+@media (prefers-reduced-motion:reduce){.umschlag .u-zettel{transition:none;transform:rotate(-4deg) translateY(-34px)!important}}
+@media (max-width:760px){.umschlag{margin:0 auto}}
 .post h2{font-family:var(--titel);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:.95;color:var(--creme);margin-bottom:14px}
 .post p{max-width:52ch;margin-bottom:24px}
 
@@ -742,9 +754,11 @@ footer a:hover{color:var(--gelb)}
     </div>
 
     <div class="post auf" id="louxikon-post">
-      <div class="post-stapel" aria-hidden="true">
-        <div></div><div></div>
-        <div><b>LOU&shy;xikon</b></div>
+      <div class="umschlag" aria-hidden="true">
+        <div class="u-hinten"></div>
+        <div class="u-zettel"><span class="lx">LOUxikon</span><span class="u-wort"></span><span class="u-art"></span><span class="u-zeile"></span><span class="u-zeile"></span><span class="u-zeile kurz"></span></div>
+        <div class="u-vorne"><div class="u-zeilen"><i></i><i></i><i></i></div></div>
+        <div class="u-marke"></div>
       </div>
       <div>
         <h2>Post aus dem LOUxikon</h2>
