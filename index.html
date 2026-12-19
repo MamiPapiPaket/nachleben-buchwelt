@@ -222,24 +222,18 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .ding.an .paket-notiz{opacity:1;transform:translate(-50%,0) scale(1)}
 .worte{margin-top:110px;text-align:center}
 .worte .gross{font-size:clamp(36px,5vw,68px);max-width:16ch;margin:0 auto}
-.leine{position:relative;max-width:1080px;margin:40px auto 0;height:200px}
-.leine .band{position:absolute;left:0;top:0;width:100%;height:70px;overflow:visible}
-.anhaenger{list-style:none;position:absolute;inset:0;display:flex;justify-content:space-around}
-.anhaenger li{position:relative;width:17%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;margin-top:var(--y);opacity:0;transform:translateY(-30px) rotate(0)}
-.worte.da .anhaenger li{opacity:1;animation:pendeln 1.6s cubic-bezier(.3,1.4,.5,1) both,wiegen 6s ease-in-out infinite;animation-delay:calc(var(--i) * .18s),calc(1.6s + var(--i) * .7s)}
-@keyframes pendeln{0%{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) * -3))}50%{opacity:1;transform:translateY(0) rotate(calc(var(--r) * 1.8))}75%{transform:rotate(calc(var(--r) * .4))}100%{opacity:1;transform:rotate(var(--r))}}
-@keyframes wiegen{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.6))}}
-.faden{width:1.5px;height:var(--f);background:linear-gradient(#c9a77a,#b08a5c)}
-.tag{position:relative;margin-top:-4px;padding:30px 14px 22px;min-width:150px;max-width:100%;color:#2a0530;font-weight:600;font-size:clamp(15px,1.35vw,18px);line-height:1.25;background:linear-gradient(160deg,#f6ead9,#ecd9bd);clip-path:polygon(22% 0,78% 0,100% 15%,100% 100%,0 100%,0 15%);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.tag::before{content:"";position:absolute;left:50%;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#3a0640;box-shadow:0 0 0 3px #c9a77a}
-.tag::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(42,5,48,.22);clip-path:inherit;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.anhaenger li,.worte.da .anhaenger li{opacity:1;animation:none!important;transform:rotate(var(--r))}}
+.anh-rahmen{margin:34px auto 0;max-width:1100px}
+.anh{position:relative;container-type:inline-size;aspect-ratio:3/2;-webkit-mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%);mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%)}
+.anh img{display:block;width:100%;height:100%}
+.anh ul{list-style:none;margin:0;padding:0}
+.anh li{position:absolute;left:var(--x);top:var(--y);width:14.4cqw;transform:translate(-50%,-50%) rotate(var(--r));text-align:center;font-weight:700;font-size:1.4cqw;line-height:1.15;color:#3a0a3c;mix-blend-mode:multiply;opacity:0;transition:opacity 1.2s ease;transition-delay:calc(.4s + var(--i) * .35s);hyphens:manual}
+.worte.da .anh li{opacity:.9}
+@media (prefers-reduced-motion:reduce){.anh li{opacity:.9;transition:none}}
 @media (max-width:760px){
-  .leine{height:auto;margin-top:30px}
-  .leine .band{display:none}
-  .anhaenger{position:relative;flex-wrap:wrap;gap:6px 14px;justify-content:center;border-top:4px solid var(--lila);padding-top:0}
-  .anhaenger li{width:auto;margin-top:0;--f:22px!important}
-  .tag{min-width:130px}
+  .anh-rahmen{overflow-x:auto;margin:24px -20px 0;padding:0 10px;scrollbar-width:none}
+  .anh-rahmen::-webkit-scrollbar{display:none}
+  .anh{width:760px}
+  .anh li{font-size:1.85cqw;width:13cqw}
 }
 
 /* ---------- 5 Familienbrett ---------- */
@@ -554,18 +548,18 @@ footer a:hover{color:var(--gelb)}
 
     <div class="worte" id="worte">
       <h3 class="gross auf">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h3>
-      <div class="leine">
-        <svg class="band" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-10 8 Q500 76 1010 8" fill="none" stroke="#811ca0" stroke-width="7" stroke-linecap="round"/>
-          <path d="M-10 6 Q500 74 1010 6" fill="none" stroke="#a438c8" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-        </svg>
-        <ul class="anhaenger">
-          <li style="--i:0;--y:13px;--f:34px;--r:-4deg"><span class="faden"></span><span class="tag">Entschuldigung</span></li>
-          <li style="--i:1;--y:29px;--f:70px;--r:3deg"><span class="faden"></span><span class="tag">Zuneigung</span></li>
-          <li style="--i:2;--y:35px;--f:22px;--r:-2deg"><span class="faden"></span><span class="tag">schlechtes Gewissen</span></li>
-          <li style="--i:3;--y:29px;--f:58px;--r:4deg"><span class="faden"></span><span class="tag">Wiedergutmachung</span></li>
-          <li style="--i:4;--y:13px;--f:40px;--r:-3deg"><span class="faden"></span><span class="tag">Dinge statt Sätze</span></li>
-        </ul>
+      <div class="anh-rahmen">
+        <div class="anh">
+          <img src="bilder/anhaenger.webp" alt="" loading="lazy" width="1536" height="1024">
+          <ul>
+            <li style="--i:0;--x:14.2%;--y:66%;--r:7deg">Entschul&shy;digung</li>
+            <li style="--i:1;--y:69%;--x:32.4%;--r:1.5deg">Zuneigung</li>
+            <li style="--i:2;--x:50.8%;--y:72%;--r:1.5deg">schlechtes Gewissen</li>
+            <li style="--i:3;--x:69%;--y:69%;--r:-5deg">Wieder&shy;gut&shy;machung</li>
+            <li style="--i:4;--x:86.6%;--y:64%;--r:-9deg">Dinge statt Sätze</li>
+          </ul>
+        </div>
+      </div>
       </div>
     </div>
   </div>
@@ -789,6 +783,9 @@ footer a:hover{color:var(--gelb)}
     const setze = () => t.style.setProperty('--m', `url("${img.currentSrc || img.src}")`);
     setze(); img.addEventListener('load', setze); img.after(t);
   });
+
+  /* Anhaenger: auf dem Handy mittig starten */
+  const anhR = $('.anh-rahmen'); if (anhR) anhR.scrollLeft = (anhR.scrollWidth - anhR.clientWidth) / 2;
 
   /* ---------- Gegenstände (Küche + Kammer) ---------- */
   function szeneVerbinden(szene, tafel) {
