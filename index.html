@@ -84,7 +84,6 @@ section{position:relative}
 .gross em{font-style:normal;color:var(--gelb)}
 .satz{font-size:clamp(22px,2.6vw,32px);font-weight:300;line-height:1.35;color:var(--creme);max-width:24ch}
 .zitat{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:var(--text)}
-.zitat q{quotes:"„" "“"}
 .hinweis{font-size:14px;color:var(--leise)}
 
 /* Schreibmaschine */
@@ -417,13 +416,13 @@ footer a:hover{color:var(--gelb)}
           </svg>
         </div>
 
-        <button class="ding" data-ding="telefon" style="--v:-0.7s;left:2.6%;bottom:45.6%;width:12.6%" aria-label="Telefon" aria-controls="tafel-kueche"><img src="bilder/telefon.webp" alt="" loading="lazy"></button>
-        <button class="ding" data-ding="tasse" style="--v:-1.4s;left:17.4%;bottom:45.8%;width:6.6%" aria-label="Blaue Tasse" aria-controls="tafel-kueche"><img src="bilder/tasse-blau.webp" alt="" loading="lazy"></button>
-        <button class="ding" data-ding="salz" style="--v:-2.1s;left:26.2%;bottom:45.8%;width:3.1%" aria-label="Salzstreuer" aria-controls="tafel-kueche"><img src="bilder/salzstreuer.webp" alt="" loading="lazy"></button>
-        <span class="ding" style="left:29.9%;bottom:45.8%;width:3.1%;pointer-events:none" aria-hidden="true"><img src="bilder/pfefferstreuer.webp" alt="" loading="lazy"></span>
-        <button class="ding" data-ding="schluessel" style="--v:-2.8s;left:35%;bottom:45.4%;width:6.4%" aria-label="Schlüssel" aria-controls="tafel-kueche"><img src="bilder/schluessel.webp" alt="" loading="lazy"></button>
-        <button class="ding" data-ding="kuchen" style="--v:-0.3s;left:66.5%;bottom:42.6%;width:9.8%" aria-label="Kaffee" aria-controls="tafel-kueche"><img src="bilder/kaffee.webp" alt="" loading="lazy"></button>
-        <button class="ding" data-ding="kuchen" style="--v:-1.0s;left:78.8%;bottom:42.2%;width:12.5%" aria-label="Apfelkuchen" aria-controls="tafel-kueche"><img src="bilder/apfelkuchen.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="telefon" style="--v:-0.7s;left:4%;bottom:45.6%;width:9.6%" aria-label="Telefon" aria-controls="tafel-kueche"><img src="bilder/telefon.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="tasse" style="--v:-1.4s;left:16.2%;bottom:45.8%;width:5.4%" aria-label="Blaue Tasse" aria-controls="tafel-kueche"><img src="bilder/tasse-blau.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="salz" style="--v:-2.1s;left:24.2%;bottom:45.8%;width:2.6%" aria-label="Salzstreuer" aria-controls="tafel-kueche"><img src="bilder/salzstreuer.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="salz" style="--v:-2.5s;left:27.4%;bottom:45.8%;width:2.6%" aria-label="Pfefferstreuer" aria-controls="tafel-kueche"><img src="bilder/pfefferstreuer.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="schluessel" style="--v:-2.8s;left:32.5%;bottom:45.4%;width:5.2%" aria-label="Schlüssel" aria-controls="tafel-kueche"><img src="bilder/schluessel.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="kuchen" style="--v:-0.3s;left:68.5%;bottom:42.8%;width:7.4%" aria-label="Kaffee" aria-controls="tafel-kueche"><img src="bilder/kaffee.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="kuchen" style="--v:-1.0s;left:78.5%;bottom:42.6%;width:9.4%" aria-label="Apfelkuchen" aria-controls="tafel-kueche"><img src="bilder/apfelkuchen.webp" alt="" loading="lazy"></button>
       </div>
 
       <div class="tafel auf" id="tafel-kueche" aria-live="polite">
@@ -434,39 +433,39 @@ footer a:hover{color:var(--gelb)}
 
         <div class="eintrag" data-eintrag="tasse">
           <h3>Die blaue Tasse</h3>
-          <p class="zitat tippen"><q>Da ist Peer</q>, sagte Hanna auf 14 Jahre alt. <q>Die hat er euch mal zum Einzug geschenkt.</q> Sie hob eine blaue Tasse hoch.</p>
+          <p class="zitat tippen">„Da ist Peer“, sagte Hanna auf 14 Jahre alt. „Die hat er euch mal zum Einzug geschenkt.“ Sie hob eine blaue Tasse hoch.</p>
         </div>
 
         <div class="eintrag" data-eintrag="telefon">
           <h3>Das Telefon</h3>
-          <p class="zitat tippen"><q>Das Samsung der Senioren</q>, hatte Ole sich das Ding da erklärt.</p>
+          <p class="zitat tippen">„Das Samsung der Senioren“, hatte Ole sich das Ding da erklärt.</p>
           <div class="knoepfe">
             <button class="knopf" id="hoerer">Hörer abnehmen</button>
             <button class="knopf leise" id="text-lesen" aria-expanded="false" aria-controls="passage">Text lesen</button>
           </div>
           <div class="passage" id="passage" hidden>
             <p>Er hatte Ole, seinem Sohn, erklären müssen, wie sich das anwählte, das unbekannte Ding aus einer fernen, industriellen Dimension.</p>
-            <p><q>Das Samsung der Senioren</q>, hatte Ole sich das Ding da erklärt.</p>
-            <p><q>Stimmt, das ist die Großmutter aller Gespräche</q>, bestätigte ihm Marten die Generationsfrage Technik.</p>
-            <p><q>Du bist alt</q>, meinte Ole. Und dann tauschten sie ein Vater-Sohn-Lachen aus, an das sie sich erinnern würden, immer natürlich. <q>Weißt du noch, wie wir gemeinsam gelacht haben?</q>, würde Ole in einem sehr viel Später zu Marten sagen.</p>
+            <p>„Das Samsung der Senioren“, hatte Ole sich das Ding da erklärt.</p>
+            <p>„Stimmt, das ist die Großmutter aller Gespräche“, bestätigte ihm Marten die Generationsfrage Technik.</p>
+            <p>„Du bist alt“, meinte Ole. Und dann tauschten sie ein Vater-Sohn-Lachen aus, an das sie sich erinnern würden, immer natürlich. „Weißt du noch, wie wir gemeinsam gelacht haben?“, würde Ole in einem sehr viel Später zu Marten sagen.</p>
           </div>
         </div>
 
         <div class="eintrag" data-eintrag="kuchen">
           <h3>Apfelkuchen und Kaffee</h3>
-          <p class="zitat tippen"><q>Ich wusste nicht, ob man das mit dem Kaffee und Kuchen jetzt schon macht</q>, unklarte Traudl.</p>
+          <p class="zitat tippen">„Ich wusste nicht, ob man das mit dem Kaffee und Kuchen jetzt schon macht“, unklarte Traudl.</p>
         </div>
 
         <div class="eintrag" data-eintrag="salz">
           <h3>Der Salzstreuer</h3>
-          <p class="zitat tippen"><q>Hast du den Salzstreuer gesehen?</q></p>
+          <p class="zitat tippen">„Hast du den Salzstreuer gesehen?“</p>
           <div class="knoepfe"><button class="knopf leise" id="salz-antwort" aria-expanded="false" aria-controls="salz-text">Antwort anzeigen</button></div>
-          <p class="zitat" id="salz-text" hidden style="margin-top:16px"><q>Peer sicherte den stibitzten Salzstreuer neben den Pfefferstreuer.</q></p>
+          <p class="zitat" id="salz-text" hidden style="margin-top:16px">„Peer sicherte den stibitzten Salzstreuer neben den Pfefferstreuer.“</p>
         </div>
 
         <div class="eintrag" data-eintrag="schluessel">
           <h3>Der Schlüssel</h3>
-          <p class="zitat tippen"><q>Ich habe meinen Schlüssel verloren.</q></p>
+          <p class="zitat tippen">„Ich habe meinen Schlüssel verloren.“</p>
           <p class="zitat">Es war nicht einmal seiner gewesen.</p>
         </div>
 
@@ -534,11 +533,11 @@ footer a:hover{color:var(--gelb)}
         </div>
         <div class="eintrag" data-eintrag="toaster">
           <h3>Der Toaster</h3>
-          <p class="zitat tippen"><q>Ich würde dazu Toaster sagen.</q> Helen zählte fünf Toaster.</p>
+          <p class="zitat tippen">„Ich würde dazu Toaster sagen.“ Helen zählte fünf Toaster.</p>
         </div>
         <div class="eintrag" data-eintrag="paket">
           <h3>Das Paket</h3>
-          <p class="zitat tippen"><q>Das ist die Wilhelm-Sprache. Das alles ist Vater.</q></p>
+          <p class="zitat tippen">„Das ist die Wilhelm-Sprache. Das alles ist Vater.“</p>
         </div>
         <button class="schliessen" hidden aria-label="Text schließen">×</button>
       </div>
@@ -563,7 +562,7 @@ footer a:hover{color:var(--gelb)}
     <div class="brett-kopf auf">
       <span class="schild">Das Familienbrett</span>
       <h2 class="gross" id="brett-titel" style="font-size:clamp(40px,5.6vw,78px)">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
-      <p class="zitat"><q>Sich selbst setzte Peer in ihre Mitte.</q></p>
+      <p class="zitat">„Sich selbst setzte Peer in ihre Mitte.“</p>
     </div>
 
     <div class="brett-flaeche auf" id="brett-flaeche" role="img" aria-label="Ein rundes Holzbrett mit Spielfiguren: Marten, Helen, Hanna und Ole stehen im Kreis. Peer, in Gelb, steht dazwischen.">
@@ -597,7 +596,7 @@ footer a:hover{color:var(--gelb)}
     <div class="post-text">
       <span class="schild auf">Der Hausbriefkasten</span>
       <h2 class="nur-sr" id="post-titel">Der Hausbriefkasten</h2>
-      <p class="zitat auf"><q>Man konnte einen ganzen Tag mit einem Brief erledigen.</q></p>
+      <p class="zitat auf">„Man konnte einen ganzen Tag mit einem Brief erledigen.“</p>
 
       <div class="post-knoepfe nur-bewegt">
         <button class="knopf" id="karte-ziehen">Karte herausziehen</button>
