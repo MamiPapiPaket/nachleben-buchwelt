@@ -125,16 +125,24 @@ section{position:relative}
 .szene{position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .szene > img.hg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s}
 .szene.fokus > img.hg{filter:brightness(.55) saturate(.8)}
-.ding{position:absolute;padding:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .45s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));transform-origin:50% 100%}
+.ding{position:absolute;padding:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .45s;filter:drop-shadow(9px 4px 7px rgba(10,0,15,.6));transform-origin:50% 100%}
 .ding img{width:100%;height:auto;pointer-events:none}
 button.ding::before{display:none;content:"";position:absolute;left:50%;top:-14%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 0 rgba(250,252,11,.6);animation:puls 2.6s infinite;opacity:.9;transition:opacity .3s}
 .ding.klingelt img{animation:klingel .12s linear 8}
 @keyframes klingel{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 button.ding{animation:gluehen 3.2s ease-in-out infinite;animation-delay:var(--v,0s)}
-@keyframes gluehen{0%,100%{filter:drop-shadow(0 0 4px rgba(255,226,120,.5)) drop-shadow(0 0 12px rgba(250,230,90,.25)) drop-shadow(0 6px 6px rgba(0,0,0,.45))}50%{filter:drop-shadow(0 0 7px rgba(255,226,120,1)) drop-shadow(0 0 28px rgba(250,230,90,.7)) drop-shadow(0 6px 6px rgba(0,0,0,.45))}}
-button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 0 8px rgba(255,226,120,.95)) drop-shadow(0 0 26px rgba(250,230,90,.6)) drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+@keyframes gluehen{0%,100%{filter:drop-shadow(0 0 4px rgba(255,226,120,.5)) drop-shadow(0 0 12px rgba(250,230,90,.25)) drop-shadow(9px 4px 7px rgba(10,0,15,.6))}50%{filter:drop-shadow(0 0 7px rgba(255,226,120,1)) drop-shadow(0 0 28px rgba(250,230,90,.7)) drop-shadow(9px 4px 7px rgba(10,0,15,.6))}}
+button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 0 8px rgba(255,226,120,.95)) drop-shadow(0 0 26px rgba(250,230,90,.6)) drop-shadow(9px 4px 7px rgba(10,0,15,.6))}
 .szene.fokus button.ding{animation:none}
-@media (prefers-reduced-motion:reduce){button.ding{animation:none;filter:drop-shadow(0 0 6px rgba(255,226,120,.7)) drop-shadow(0 6px 6px rgba(0,0,0,.45))}}
+@media (prefers-reduced-motion:reduce){button.ding{animation:none;filter:drop-shadow(0 0 6px rgba(255,226,120,.7)) drop-shadow(9px 4px 7px rgba(10,0,15,.6))}}
+
+/* Gegenstaende in die Szene einbetten: Bodenschatten, Farbangleich, Licht von oben links */
+.ding img{filter:brightness(.9) saturate(.88) contrast(1.04)}
+#kammer-szene .ding img{filter:brightness(.92) saturate(.95) contrast(1.05)}
+.ding .bodenschatten{position:absolute;left:4%;right:-10%;bottom:-4%;height:14%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 52% 50%,rgba(12,0,18,.85),rgba(12,0,18,0))}
+.ding .tonung{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;background:linear-gradient(118deg,rgba(255,226,170,.14) 0%,rgba(0,0,0,0) 38%,rgba(28,0,38,.5) 100%)}
+#kammer-szene .ding .tonung{background:linear-gradient(118deg,rgba(255,220,160,.12) 0%,rgba(0,0,0,0) 40%,rgba(28,0,38,.38) 100%)}
+.ding.an .tonung{opacity:.35}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(250,252,11,.55)}70%{box-shadow:0 0 0 12px rgba(250,252,11,0)}100%{box-shadow:0 0 0 0 rgba(250,252,11,0)}}
 @media (prefers-reduced-motion:reduce){.ding::before{animation:none}}
 .ding:hover{transform:translateY(-3%) scale(1.04)}
@@ -512,8 +520,8 @@ footer a:hover{color:var(--gelb)}
       <div class="szene auf" id="kammer-szene">
         <img class="hg" src="bilder/kammer.webp" alt="Ein vollgestopftes Regal in einer Abstellkammer: Geschenkkartons, Schleifen, aufgerissenes Geschenkpapier und mehrere Toaster. Auf einem Toaster sitzt halb verdeckt eine alte Kinderpuppe." loading="lazy">
         <div class="lichtkegel" aria-hidden="true"></div>
-        <button class="ding" data-ding="toaster" style="--v:-1.7s;left:41%;bottom:46.2%;width:16.5%" aria-label="Toaster" aria-controls="tafel-kammer"><img src="bilder/toaster.webp" alt="" loading="lazy"></button>
-        <button class="ding" data-ding="paket" style="--v:-2.4s;left:19%;bottom:46.2%;width:14.5%" aria-label="Paket öffnen" aria-controls="tafel-kammer">
+        <button class="ding" data-ding="toaster" style="--v:-1.7s;left:41%;bottom:47.4%;width:16.5%" aria-label="Toaster" aria-controls="tafel-kammer"><img src="bilder/toaster.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="paket" style="--v:-2.4s;left:19.5%;bottom:47.6%;width:14%" aria-label="Paket öffnen" aria-controls="tafel-kammer">
           <img src="bilder/paket-zu.webp" data-zu="bilder/paket-zu.webp" data-auf="bilder/paket-auf.webp" onerror="this.onerror=null;this.src=this.dataset.auf" alt="" loading="lazy">
           <span class="paket-notiz" aria-hidden="true">Das ist die Wilhelm-Sprache. Das alles ist Vater.</span>
         </button>
@@ -758,6 +766,15 @@ footer a:hover{color:var(--gelb)}
     setTimeout(() => { tOffen.style.transition = ''; $('#kueche').scrollIntoView({ behavior: 'smooth' }); }, 500);
   });
   setTimeout(() => tippe($('.tuer-satz')), 500);
+
+  /* Gegenstaende einbetten: Bodenschatten und Tonung je Bild */
+  $$('.ding').forEach(d => {
+    const img = $('img', d); if (!img) return;
+    const sch = document.createElement('span'); sch.className = 'bodenschatten'; sch.setAttribute('aria-hidden', 'true'); d.prepend(sch);
+    const t = document.createElement('span'); t.className = 'tonung'; t.setAttribute('aria-hidden', 'true');
+    const setze = () => t.style.setProperty('--m', `url("${img.currentSrc || img.src}")`);
+    setze(); img.addEventListener('load', setze); img.after(t);
+  });
 
   /* ---------- Gegenstände (Küche + Kammer) ---------- */
   function szeneVerbinden(szene, tafel) {
