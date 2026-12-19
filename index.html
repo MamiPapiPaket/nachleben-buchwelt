@@ -70,14 +70,16 @@ body.unterwegs .marke{opacity:1;transform:none}
 .raeume a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;font-weight:500;color:var(--leise)}
 .raeume a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
 .raeume a::after{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--leise);transition:.25s}
-.raeume a:hover span,.raeume a:focus-visible span,.raeume a.aktiv span{opacity:1;transform:none}
+.raeume a:hover span,.raeume a:focus-visible span{opacity:1;transform:none}
 .raeume a.aktiv{color:var(--gelb)}
 .raeume a.aktiv::after{background:var(--gelb);border-color:var(--gelb);transform:scale(1.25)}
 @media (max-width:1100px){.raeume{display:none}}
 
 /* ---------- allgemein ---------- */
 section{position:relative}
-.raum{padding:clamp(90px,12vw,160px) clamp(18px,5vw,80px)}
+.raum{padding:clamp(76px,10vh,96px) clamp(18px,5vw,80px) clamp(28px,5vh,56px);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.raum > .innen{width:100%}
+@media (max-width:720px){.raum{min-height:0;padding-top:64px;padding-bottom:48px}}
 .innen{max-width:1240px;margin:0 auto}
 .schild{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lila);margin-bottom:18px}
 .gross{font-family:var(--titel);font-weight:400;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:.01em;color:var(--creme)}
@@ -98,7 +100,7 @@ section{position:relative}
 @media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}}
 
 /* ---------- 1 Tür ---------- */
-#tuer{height:230vh;background:#1a0320}
+#tuer{height:180vh;background:#1a0320}
 .tuer-buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tuer-bild{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
 .tuer-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
@@ -109,7 +111,9 @@ section{position:relative}
 .tuer-autor{font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--gelb);letter-spacing:.02em}
 .tuer-titel{font-family:var(--titel);font-size:clamp(84px,15vw,210px);line-height:.85;color:var(--gelb);letter-spacing:.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 .tuer-satz{max-width:30ch;margin:18px auto 26px;font-size:clamp(18px,1.9vw,24px);line-height:1.4;color:var(--creme);text-shadow:0 2px 20px rgba(0,0,0,.8)}
-.tuer-titel-oben{position:absolute;top:clamp(70px,12vh,130px);left:0;right:0;text-align:center}
+.tuer-titel-oben{position:absolute;top:clamp(100px,19vh,200px);left:0;right:0;text-align:center}
+.tuer-kueche{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 55%;will-change:transform,opacity;pointer-events:none}
+.tuer-kueche-schatten{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(rgba(34,4,42,.2),rgba(34,4,42,.55) 70%,var(--nacht))}
 .scrollzeichen{display:block;margin:14px auto 0;font-size:13px;color:var(--leise)}
 .scrollzeichen::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--leise),transparent);animation:tropfen 2s infinite}
 @keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -117,7 +121,10 @@ section{position:relative}
 
 /* ---------- 2 Küche ---------- */
 #kueche{background:linear-gradient(var(--nacht),#2c0434 30%,#2c0434 70%,var(--nacht))}
-.kueche-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.kueche-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:22px}
+.kueche-kopf .gross,.kammer-kopf .gross{font-size:clamp(40px,5vw,72px)}
+.kueche-kopf .schild,.kammer-kopf .schild{margin-bottom:8px}
+.kueche-raster .szene,.kammer-raster .szene{width:min(100%,calc((100svh - 255px) * 1.5));justify-self:center}
 .kueche-kopf .hinweis{max-width:30ch}
 .kueche-raster{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
 @media (max-width:980px){.kueche-raster{grid-template-columns:1fr}}
@@ -158,8 +165,8 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .turm li{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r,0deg));text-align:center;font-weight:800;font-size:2.9cqw;line-height:1.05;color:#1c0220;opacity:0;transition:opacity 1s ease;transition-delay:calc(.3s + var(--i) * .3s)}
 .worte.da .turm li{opacity:1}
 /* Geschenke */
-.v-geschenke{margin-top:26px}
-.gs{position:relative;container-type:inline-size;aspect-ratio:1536/840;max-width:1100px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.v-geschenke{margin-top:14px}
+.gs{position:relative;container-type:inline-size;aspect-ratio:1536/840;max-width:min(1100px,calc((100svh - 340px) * 1.83));margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .gs > img{display:block;width:100%;height:100%}
 .gs .offen-bild{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;clip-path:inset(0 calc(100% - var(--r)) 0 var(--l));pointer-events:none}
 .gs .g{position:absolute;top:20%;bottom:8%;left:var(--l);width:calc(var(--r) - var(--l));background:none;border:0;padding:0;cursor:pointer;border-radius:8px}
@@ -222,7 +229,7 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 }
 /* ---------- 3 LOUxikon ---------- */
 #louxikon{background:var(--nacht);overflow:hidden}
-.wand{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin:60px 0 50px;align-items:start}
+.wand{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin:36px auto 34px;align-items:start;max-width:min(100%,calc((100svh - 330px) * 4.4))}
 @media (max-width:980px){.wand{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.wand{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}}
 .zettel{position:relative;text-align:left;aspect-ratio:1;padding:11% 10% 10%;background:linear-gradient(175deg,#fbdc63 0%,#fde57f 22%,#feeb94 100%);color:#22182a;box-shadow:2px 3px 0 rgba(0,0,0,.08),6px 14px 22px rgba(0,0,0,.4);transform:rotate(var(--r,0deg)) translateY(var(--y,0));transform-origin:50% 0;font-weight:400;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
@@ -248,14 +255,16 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 
 /* ---------- 4 Kammer ---------- */
 #kammer{background:linear-gradient(var(--nacht),#2b0431)}
-.kammer-kopf{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:34px}
+.kammer-kopf{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:22px}
 @media (max-width:760px){.kammer-kopf{grid-template-columns:1fr}}
 .kammer-raster{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
 @media (max-width:980px){.kammer-raster{grid-template-columns:1fr}}
 .paket-notiz{position:absolute;left:50%;bottom:62%;width:150%;padding:10px 12px;background:var(--creme);color:#2a0530;font-size:clamp(10px,1vw,14px);line-height:1.3;font-weight:500;text-align:center;transform:translate(-50%,30%) scale(.4);opacity:0;transition:.6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none;z-index:4}
 .ding.an .paket-notiz{opacity:1;transform:translate(-50%,0) scale(1)}
-.worte{margin-top:110px;text-align:center}
-.worte .gross{font-size:clamp(36px,5vw,68px);max-width:16ch;margin:0 auto}
+.worte{text-align:center}
+#geschenke-worte{background:#2b0431}
+#kammer{padding-bottom:clamp(20px,4vh,40px)}
+.worte .gross{font-size:clamp(36px,4.4vw,62px);max-width:22ch;margin:0 auto}
 .anh-rahmen{margin:34px auto 0;max-width:1100px}
 .anh{position:relative;container-type:inline-size;aspect-ratio:3/2;-webkit-mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%);mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%)}
 .anh img{display:block;width:100%;height:100%}
@@ -273,6 +282,17 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 /* ---------- 5 Familienbrett ---------- */
 #brett{background:radial-gradient(ellipse at 50% 60%,#3a0640,var(--nacht) 70%)}
 .brett-kopf{text-align:center;max-width:760px;margin:0 auto 20px}
+.brett-kopf .gross{font-size:clamp(38px,4.6vw,66px)}
+.brett-hinweis{text-align:center;margin-top:36px}
+@media (min-width:981px){
+  .brett-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". brett" "kopf brett" "hinw brett" "steuer brett" "frage brett" ". brett";column-gap:clamp(30px,4vw,64px)}
+  .brett-kopf{grid-area:kopf;text-align:left;margin:0}
+  .brett-kopf .gross{font-size:clamp(38px,3.8vw,58px)}
+  .brett-flaeche{grid-area:brett;width:min(100%,calc((100svh - 150px) * 1.5));align-self:center}
+  .brett-hinweis{grid-area:hinw;text-align:left;margin-top:26px}
+  .brett-steuer{grid-area:steuer;justify-content:flex-start!important}
+  .frage{grid-area:frage;justify-self:start;max-width:22ch!important;text-align:left;margin:22px 0 0!important;font-size:clamp(22px,2.2vw,30px)!important}
+}
 .brett-kopf .zitat{margin-top:18px;color:var(--creme)}
 .brett-flaeche{position:relative;max-width:900px;margin:0 auto;aspect-ratio:1100/733}
 .brett-flaeche > img{position:absolute;inset:0;width:100%;height:100%}
@@ -295,7 +315,7 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 #briefkasten{background:linear-gradient(var(--nacht),#2a0430)}
 .post-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
 @media (max-width:860px){.post-raster{grid-template-columns:1fr}}
-.kasten{position:relative;max-width:420px;margin:0 auto;width:100%}
+.kasten{position:relative;max-width:min(420px,calc((100svh - 220px) * .62));margin:0 auto;width:100%}
 .kasten > img{position:relative;z-index:2;width:100%}
 .schlitz{position:absolute;z-index:3;left:16%;right:16%;top:-70%;height:calc(70% + 45.5%);overflow:hidden;pointer-events:none}
 .karte-ecke{position:absolute;left:14%;width:66%;bottom:0;transform-origin:50% 100%;transform:translateY(100%) rotate(-5deg);transition:transform 1.2s cubic-bezier(.3,1.2,.5,1);filter:drop-shadow(0 -2px 6px rgba(0,0,0,.35))}
@@ -303,7 +323,7 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .karte-ecke::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(30,0,35,.75))}
 .kasten.lockt .karte-ecke{transform:translateY(48%) rotate(-5deg)}
 .kasten.raus .karte-ecke{transform:translateY(-60%) rotate(-10deg);opacity:0;transition:transform .7s ease-in,opacity .4s .3s}
-.post-text .zitat{font-size:clamp(22px,2.4vw,30px);color:var(--creme);line-height:1.35;margin-bottom:30px}
+.post-text .zitat{font-size:clamp(22px,2.4vw,30px);color:var(--creme);line-height:1.35;margin-bottom:22px}
 .karten-buehne{perspective:1400px;margin:10px 0 26px;max-width:520px}
 .karte{position:relative;aspect-ratio:3/2;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .karte.gedreht{transform:rotateY(180deg)}
@@ -321,7 +341,7 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .seite.hinten .linie{border-bottom:1px solid rgba(42,5,48,.35);height:1px}
 .karte-zu{opacity:0;transform:translateY(40px) scale(.92);transition:.8s cubic-bezier(.3,1.2,.5,1);pointer-events:none}
 .karte-zu.da{opacity:1;transform:none;pointer-events:auto}
-.post-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.post-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .ohne-bewegung .karten-buehne{display:grid;gap:18px;max-width:520px}
 .ohne-bewegung .karte{transform:none!important;aspect-ratio:auto}
 .ohne-bewegung .seite{position:relative;transform:none!important;aspect-ratio:3/2;backface-visibility:visible}
@@ -331,25 +351,27 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .schreib strong{font-weight:600;color:var(--gelb)}
 
 /* ---------- 7 Buch ---------- */
-#buch{background:radial-gradient(ellipse at 30% 40%,#4a0a50,var(--grund) 45%,var(--nacht))}
-.buch-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
+#buch{justify-content:flex-start;background:radial-gradient(ellipse at 30% 40%,#4a0a50,var(--grund) 45%,var(--nacht))}
+.buch-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:center;max-width:1040px;margin:0 auto;min-height:calc(100svh - 150px)}
+.buch-text .gross{font-size:clamp(48px,5.6vw,80px)}
 @media (max-width:860px){.buch-raster{grid-template-columns:1fr}}
-.cover-wrap{perspective:1600px;max-width:430px;margin:0 auto;width:100%}
+.cover-wrap{perspective:1600px;max-width:min(330px,calc((100svh - 200px) / 1.5));margin:0 auto;width:100%}
 .cover{position:relative;transform:rotateY(-14deg) rotateX(3deg);transition:transform .8s ease;box-shadow:-24px 34px 70px rgba(0,0,0,.6);border-radius:2px 5px 5px 2px}
 .cover:hover{transform:rotateY(-4deg)}
 .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08),transparent);z-index:2;pointer-events:none}
 .cover img{width:100%;border-radius:2px 5px 5px 2px}
-.buch-text .gross{margin-bottom:22px}
-.buch-text .satz{margin-bottom:30px}
-.buchdaten{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:15px;margin:8px 0 34px;padding:20px 0;border-top:1px solid var(--rand);border-bottom:1px solid var(--rand)}
+.buch-text .gross{margin-bottom:12px}
+.buch-text .satz{margin-bottom:18px;font-size:clamp(20px,2vw,26px)}
+.buch-text .schild{margin-bottom:8px}
+.buchdaten{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:15px;margin:4px 0 22px;padding:12px 0;border-top:1px solid var(--rand);border-bottom:1px solid var(--rand)}
 .buchdaten dt{color:var(--leise)}
 .buchdaten dd{color:var(--text)}
 .buch-knoepfe{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .buch-knoepfe .unter{font-size:13px;color:var(--leise);margin-top:-6px}
-.leseprobe-zeile{margin-bottom:40px}
-.leseprobe-zeile .satz{margin-bottom:18px}
+.leseprobe-zeile{margin-bottom:26px}
+.leseprobe-zeile .satz{margin-bottom:12px}
 
-.post{margin-top:clamp(80px,10vw,140px);display:grid;grid-template-columns:auto 1fr;gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(30px,4vw,56px);border-radius:8px;background:linear-gradient(135deg,rgba(129,28,160,.35),rgba(58,3,60,.4));border:1px solid var(--rand)}
+.post{margin-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:auto 1fr;gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(30px,4vw,56px);border-radius:8px;background:linear-gradient(135deg,rgba(129,28,160,.35),rgba(58,3,60,.4));border:1px solid var(--rand)}
 @media (max-width:760px){.post{grid-template-columns:1fr}}
 .umschlag{position:relative;width:250px;height:270px;flex:none}
 .umschlag .u-hinten{position:absolute;left:0;right:0;bottom:0;height:165px;background:#e6c9a8;border-radius:3px;box-shadow:0 18px 34px rgba(0,0,0,.45)}
@@ -431,6 +453,8 @@ footer a:hover{color:var(--gelb)}
       <a class="knopf" href="#kueche" id="eintreten">Tritt ein</a>
       <span class="scrollzeichen" aria-hidden="true">oder scrollen</span>
     </div>
+    <img class="tuer-kueche" id="tuer-kueche" src="bilder/kueche.webp" alt="" aria-hidden="true">
+    <div class="tuer-kueche-schatten" id="tuer-kueche-schatten"></div>
     <div class="tuer-schwarz" id="tuer-schwarz"></div>
   </div>
 </section>
@@ -440,8 +464,8 @@ footer a:hover{color:var(--gelb)}
   <div class="innen">
     <div class="kueche-kopf auf">
       <div>
-        <span class="schild">Raum zwei</span>
-        <h2 class="gross" id="kueche-titel">Die Küche</h2>
+        <span class="schild">Die Küche</span>
+        <h2 class="gross tippen" id="kueche-titel" data-tippen>Es ist viertel nach <em>Peer.</em></h2>
       </div>
       <p class="hinweis">Tipp einen Gegenstand an. Du musst nicht alles finden.</p>
     </div>
@@ -522,9 +546,6 @@ footer a:hover{color:var(--gelb)}
       </div>
     </div>
 
-    <div class="viertel auf">
-      <p class="gross tippen" data-tippen>Es ist viertel nach <em>Peer.</em></p>
-    </div>
   </div>
 </section>
 
@@ -532,7 +553,7 @@ footer a:hover{color:var(--gelb)}
 <section id="louxikon" class="raum" aria-labelledby="louxikon-titel">
   <div class="innen">
     <span class="schild auf">Das LOUxikon</span>
-    <h2 class="gross auf" id="louxikon-titel">Manche Gefühle brauchen erst ein <em>neues Wort.</em></h2>
+    <h2 class="gross auf" id="louxikon-titel" style="font-size:clamp(40px,5vw,76px)">Manche Gefühle brauchen erst ein <em>neues Wort.</em></h2>
 
     <div class="wand">
       <button class="zettel auf" aria-label="pudelwohlen, Verb: Sich rundum wohlfühlen, als wäre man genau dort, wo man hingehört.">
@@ -558,7 +579,6 @@ footer a:hover{color:var(--gelb)}
   <div class="innen">
     <div class="kammer-kopf auf">
       <div>
-        <span class="schild">Raum vier</span>
         <h2 class="gross" id="kammer-titel">Die Kammer der Geschenke</h2>
       </div>
       <p class="satz" style="font-size:clamp(20px,2vw,26px)">Schau Dich um.</p>
@@ -592,8 +612,13 @@ footer a:hover{color:var(--gelb)}
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="geschenke-worte" class="raum" aria-labelledby="worte-titel">
+  <div class="innen">
     <div class="worte" id="worte" data-v="geschenke">
-      <h3 class="gross auf">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h3>
+      <h2 class="gross auf" id="worte-titel">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h2>
       <div class="v-wahl nur-entwurf" role="group" aria-label="Variante wählen (nur Entwurf)">
         <span>Entwurf:</span>
         <button type="button" data-v="geschenke">Geschenke</button>
@@ -647,17 +672,16 @@ footer a:hover{color:var(--gelb)}
           </ul>
         </div>
       </div>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ 5 DAS FAMILIENBRETT ============ -->
 <section id="brett" class="raum" aria-labelledby="brett-titel">
-  <div class="innen">
+  <div class="innen brett-raster">
     <div class="brett-kopf auf">
       <span class="schild">Das Familienbrett</span>
-      <h2 class="gross" id="brett-titel" style="font-size:clamp(40px,5.6vw,78px)">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
+      <h2 class="gross" id="brett-titel">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
       <p class="zitat">„Sich selbst setzte Peer in ihre Mitte.“</p>
     </div>
 
@@ -670,7 +694,7 @@ footer a:hover{color:var(--gelb)}
       <div class="figur peer" id="peer" style="--x:50%;--y:55%;--h:1;--z:4"><img src="bilder/figur-peer.webp" alt=""><span class="name">Peer</span></div>
     </div>
 
-    <p class="hinweis" style="text-align:center;margin-top:40px">Zieh Peer an einen anderen Platz oder wähle unten.</p>
+    <p class="hinweis brett-hinweis">Zieh Peer an einen anderen Platz oder wähle unten.</p>
     <div class="brett-steuer" role="group" aria-label="Wohin stellst Du Peer?">
       <button data-platz="mitte" aria-pressed="true">In der Mitte</button>
       <button data-platz="links" aria-pressed="false">Am Rand links</button>
@@ -843,7 +867,7 @@ footer a:hover{color:var(--gelb)}
   }
 
   /* ---------- Szene 1: Tür ---------- */
-  const tuer = $('#tuer'), tBild = $('#tuer-bild'), tOffen = $('.offen', tBild), tSchwarz = $('#tuer-schwarz'), tText = $('#tuer-text'), tKopf = $('#tuer-kopf');
+  const tuer = $('#tuer'), tBild = $('#tuer-bild'), tOffen = $('.offen', tBild), tSchwarz = $('#tuer-schwarz'), tText = $('#tuer-text'), tKopf = $('#tuer-kopf'), tKueche = $('#tuer-kueche'), tKSchatten = $('#tuer-kueche-schatten');
   function tuerScroll() {
     const h = tuer.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, scrollY / h));
@@ -851,7 +875,17 @@ footer a:hover{color:var(--gelb)}
     tOffen.style.opacity = auf;
     const zoom = Math.max(0, (p - .3) / .7);
     tBild.style.transform = ruhig ? '' : `scale(${1 + zoom * zoom * 2.6})`;
-    tSchwarz.style.opacity = Math.max(0, (p - .72) / .28);
+    /* Kueche erscheint in der Tueroeffnung und waechst mit ihr */
+    const k = Math.min(1, Math.max(0, (p - .3) / .55));
+    const W = innerWidth, H = innerHeight, sc = Math.max(W / 1536, H / 1024);
+    const ox = (W - 1536 * sc) / 2, oy = (H - 1024 * sc) / 2, z = ruhig ? 1 : 1 + zoom * zoom * 2.6;
+    const px = v => W * .5 + (ox + v * sc - W * .5) * z, py = v => H * .55 + (oy + v * sc - H * .55) * z;
+    const t = Math.max(0, py(92)), l = Math.max(0, px(552)), rr = Math.max(0, W - px(1000)), b = Math.max(0, H - py(905));
+    tKueche.style.clipPath = `inset(${t}px ${rr}px ${b}px ${l}px)`;
+    tKueche.style.opacity = Math.min(1, k * 2);
+
+    tKSchatten.style.opacity = Math.max(0, (p - .75) / .25);
+    tSchwarz.style.opacity = 0;
     tText.style.opacity = 1 - Math.min(1, p / .25);
     tKopf.style.opacity = 1 - Math.min(1, p / .3);
     document.body.classList.toggle('unterwegs', p > .25);
