@@ -28,3 +28,23 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 
 ## Vorschau lokal
 Der Desktop-Ordner ist für den Vorschau-Server gesperrt (macOS). Vorschau läuft aus einer Kopie in `~/.vorschau/nachleben` (Port 8834). Nach Änderungen: `rsync -a --delete ~/Desktop/Nachleben-Buchwelt/seite/ ~/.vorschau/nachleben/`
+
+## Links für die Newsletter-Buttons
+Die Newsletterstrecke (liegt in `../Von Sonja /Newsletterstrecke_Nachleben.md`) verlinkt auf die Seite. Diese Adressen springen direkt an die richtige Stelle, manche öffnen den Gegenstand gleich:
+
+| Ausgabe | Button | Link (an die Seitenadresse anhängen) |
+|---|---|---|
+| 01 Weltkommen | Ins Wörterzimmer | `#woerterzimmer` |
+| 02 Hauptschweigen | Das LOUxikon entdecken | `#woerterzimmer` |
+| 03 Die Postkarte | Postkarte zum Ausdrucken herunterladen | `downloads/nachleben-postkarte.pdf` (oder `#postkarte` für den Briefkasten) |
+| 04 alltagen | Mehr Wörter entdecken | `#woerterzimmer` |
+| 05 Wählscheibentelefon | Hörer abnehmen | `#telefon` (öffnet das Telefon mit Hörer-Knopf und Text) |
+| 06 Kammer der Geschenke | In die Kammer schauen | `#paket` (öffnet das Paket) oder `#kammer` |
+| 07 Sinnflut | LOUxikon-Auszug herunterladen | PDF, gehört nicht zur Seite |
+| 08 Leseprobe | Leseprobe herunterladen | `#leseprobe` |
+| 09 Familienbrett | Das Familienbrett ausprobieren | `#familienbrett` (Touch, Tastatur und Ziehen gehen) |
+| 10 Vorbestellung | Nachleben vorbestellen | echter Bestelllink, sonst `#vorbestellen` |
+
+Weitere: `#tasse`, `#toaster`, `#uhr`.
+
+Wichtig für die Anmeldung: Laut Strecke bekommt jede Person, die sich einträgt, auch den allgemeinen TELL.-Newsletter. Das muss im Anmeldeformular stehen.

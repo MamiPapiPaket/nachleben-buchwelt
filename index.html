@@ -864,6 +864,32 @@ footer a:hover{color:var(--gelb)}
     melde(a.dataset.platzhalter);
   }));
 
+  /* ---------- Direktlinks fuer den Newsletter ----------
+     z.B. nachleben-seite/#telefon oeffnet gleich das Telefon in der Kueche */
+  const direkt = {
+    woerterzimmer: { ziel: '#louxikon' },
+    telefon: { ziel: '#kueche-szene', klick: '[data-ding="telefon"]' },
+    tasse: { ziel: '#kueche-szene', klick: '[data-ding="tasse"]' },
+    uhr: { ziel: '#uhr' },
+    paket: { ziel: '#kammer-szene', klick: '[data-ding="paket"]' },
+    toaster: { ziel: '#kammer-szene', klick: '[data-ding="toaster"]' },
+    postkarte: { ziel: '#briefkasten' },
+    familienbrett: { ziel: '#brett' },
+    leseprobe: { ziel: '#buch' },
+    vorbestellen: { ziel: '#buch' }
+  };
+  function direktlink() {
+    const d = direkt[location.hash.slice(1)];
+    if (!d) return;
+    const el = $(d.ziel);
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: 'auto', block: d.klick || d.ziel === '#uhr' ? 'center' : 'start' });
+      if (d.klick) setTimeout(() => { const b = $(d.klick); if (!b.classList.contains('an')) b.click(); }, 400);
+    }, 60);
+  }
+  addEventListener('hashchange', direktlink);
+  direktlink();
+
   /* ---------- Raumanzeige ---------- */
   const links = $$('.raeume a');
   const raumIO = new IntersectionObserver(es => es.forEach(e => {
