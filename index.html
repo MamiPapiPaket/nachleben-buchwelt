@@ -227,7 +227,6 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .anhaenger{list-style:none;position:absolute;inset:0;display:flex;justify-content:space-around}
 .anhaenger li{position:relative;width:17%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;margin-top:var(--y);opacity:0;transform:translateY(-30px) rotate(0)}
 .worte.da .anhaenger li{opacity:1;animation:pendeln 1.6s cubic-bezier(.3,1.4,.5,1) both,wiegen 6s ease-in-out infinite;animation-delay:calc(var(--i) * .18s),calc(1.6s + var(--i) * .7s)}
-.anhaenger li:hover,.anhaenger li:focus-within{animation:wiegen .9s ease-in-out 1!important}
 @keyframes pendeln{0%{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) * -3))}50%{opacity:1;transform:translateY(0) rotate(calc(var(--r) * 1.8))}75%{transform:rotate(calc(var(--r) * .4))}100%{opacity:1;transform:rotate(var(--r))}}
 @keyframes wiegen{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.6))}}
 .faden{width:1.5px;height:var(--f);background:linear-gradient(#c9a77a,#b08a5c)}
