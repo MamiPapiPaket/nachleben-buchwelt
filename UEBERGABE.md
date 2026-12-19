@@ -4,7 +4,7 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 
 ## Aufbau (nach Skript von Sonja)
 1. **Die Tür** - Tür öffnet sich beim Scrollen, „Tritt ein“ führt in die Küche. Ton nur nach Klick auf „Ton an“ (Klingeln einmal, per Web Audio erzeugt).
-2. **Die Küche** - Telefon, blaue Tasse, Salzstreuer (Frage, dann Antwort), Schlüssel, Kaffee + Apfelkuchen. Uhr 12:15 mit Minutenzeiger „PEER“, zittert einmal.
+2. **Die Küche** - Telefon (klingelt kurz und wackelt beim Antippen, wenn Ton an ist), blaue Tasse, Salzstreuer (Frage, dann Antwort), Schlüssel, Kaffee + Apfelkuchen. Uhr 12:15 mit Minutenzeiger „PEER“, zittert einmal.
 3. **Das LOUxikon** - vier Post-its (pudelwohlen, blockweitwärts, Gärtlichkeit, schlingeln), schwingen beim Antippen. Link springt zum Newsletter-Block.
 4. **Die Kammer der Geschenke** - Toaster und Paket im freien Fach, danach die fünf Wörter.
 5. **Das Familienbrett** - nur Peer bewegt sich, vier Knöpfe, je eine Frage.
