@@ -142,6 +142,40 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .ding .tonung{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;background:linear-gradient(118deg,rgba(255,226,170,.14) 0%,rgba(0,0,0,0) 38%,rgba(28,0,38,.5) 100%)}
 #kammer-szene .ding .tonung{background:linear-gradient(118deg,rgba(255,220,160,.12) 0%,rgba(0,0,0,0) 40%,rgba(28,0,38,.38) 100%)}
 .ding.an .tonung{opacity:.35}
+
+/* ENTWURF: drei Varianten fuer die Woerter, Umschalter fliegt nach der Entscheidung raus */
+.v-wahl{display:flex;gap:8px;justify-content:center;margin:22px 0 0;font-size:14px}
+.v-wahl button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid rgba(238,209,181,.35);background:transparent;color:var(--creme);cursor:pointer}
+.v-wahl button[aria-pressed=true]{background:var(--gelb);color:#22042a;border-color:var(--gelb)}
+.v-wahl span{align-self:center;opacity:.6;margin-right:4px}
+.worte .variante{display:none}
+.worte[data-v=anhaenger] .v-anhaenger,.worte[data-v=turm] .v-turm,.worte[data-v=geschenke] .v-geschenke{display:block}
+/* Turm */
+.v-turm{max-width:600px;margin:26px auto 0}
+.turm{position:relative;container-type:inline-size;aspect-ratio:876/1024;-webkit-mask:radial-gradient(ellipse 70% 62% at 50% 52%,#000 75%,transparent 100%);mask:radial-gradient(ellipse 70% 62% at 50% 52%,#000 75%,transparent 100%)}
+.turm img{display:block;width:100%;height:100%}
+.turm ul{list-style:none;margin:0;padding:0}
+.turm li{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r,0deg));text-align:center;font-weight:800;font-size:2.9cqw;line-height:1.05;color:#1c0220;opacity:0;transition:opacity 1s ease;transition-delay:calc(.3s + var(--i) * .3s)}
+.worte.da .turm li{opacity:1}
+/* Geschenke */
+.v-geschenke{margin-top:26px}
+.gs{position:relative;container-type:inline-size;aspect-ratio:1536/840;max-width:1100px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.gs > img{display:block;width:100%;height:100%}
+.gs .offen-bild{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;clip-path:inset(0 calc(100% - var(--r)) 0 var(--l));pointer-events:none}
+.gs .g{position:absolute;top:20%;bottom:8%;left:var(--l);width:calc(var(--r) - var(--l));background:none;border:0;padding:0;cursor:pointer;border-radius:8px}
+.gs .g:focus-visible{outline:2px solid var(--gelb);outline-offset:-4px}
+.gs .wort-g{position:absolute;left:var(--x);top:var(--t,9%);width:21cqw;transform:translate(-50%,var(--von)) scale(.6);opacity:0;text-align:center;font-weight:800;font-size:2cqw;line-height:1.05;color:#fff3c4;text-shadow:0 0 12px rgba(255,200,90,.9),0 0 30px rgba(255,170,60,.6);transition:transform 1.3s cubic-bezier(.2,.8,.3,1),opacity .9s ease;pointer-events:none}
+.gs.o1 .b1,.gs.o2 .b2,.gs.o3 .b3,.gs.o4 .b4,.gs.o5 .b5{opacity:1}
+.gs.o1 .w1,.gs.o2 .w2,.gs.o3 .w3,.gs.o4 .w4,.gs.o5 .w5{opacity:1;transform:translate(-50%,0) scale(1)}
+.gs-hinweis{text-align:center;font-size:15px;opacity:.7;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.gs .offen-bild,.gs .wort-g,.turm li{transition:none}}
+@media (max-width:760px){
+  .v-geschenke .gs-scroll{overflow-x:auto;margin:0 -20px;padding:0 10px;scrollbar-width:none}
+  .v-geschenke .gs-scroll::-webkit-scrollbar{display:none}
+  .gs{width:760px;max-width:none}
+  .gs .wort-g{font-size:2.3cqw}
+  .turm li{font-size:3.3cqw}
+}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(250,252,11,.55)}70%{box-shadow:0 0 0 12px rgba(250,252,11,0)}100%{box-shadow:0 0 0 0 rgba(250,252,11,0)}}
 @media (prefers-reduced-motion:reduce){.ding::before{animation:none}}
 .ding:hover{transform:translateY(-3%) scale(1.04)}
@@ -546,9 +580,50 @@ footer a:hover{color:var(--gelb)}
       </div>
     </div>
 
-    <div class="worte" id="worte">
+    <div class="worte" id="worte" data-v="geschenke">
       <h3 class="gross auf">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h3>
-      <div class="anh-rahmen">
+      <div class="v-wahl nur-entwurf" role="group" aria-label="Variante wählen (nur Entwurf)">
+        <span>Entwurf:</span>
+        <button type="button" data-v="geschenke">Geschenke</button>
+        <button type="button" data-v="turm">Turm</button>
+        <button type="button" data-v="anhaenger">Anhänger</button>
+      </div>
+      <div class="variante v-geschenke">
+        <div class="gs-scroll">
+          <div class="gs">
+            <img src="bilder/geschenke-zu.webp" alt="" loading="lazy" width="1536" height="840">
+            <img class="offen-bild b1" src="bilder/geschenke-auf.webp" alt="" loading="lazy" style="--l:0%;--r:18.2%">
+            <img class="offen-bild b2" src="bilder/geschenke-auf.webp" alt="" loading="lazy" style="--l:18.2%;--r:40.0%">
+            <img class="offen-bild b3" src="bilder/geschenke-auf.webp" alt="" loading="lazy" style="--l:40.0%;--r:62.5%">
+            <img class="offen-bild b4" src="bilder/geschenke-auf.webp" alt="" loading="lazy" style="--l:62.5%;--r:80.1%">
+            <img class="offen-bild b5" src="bilder/geschenke-auf.webp" alt="" loading="lazy" style="--l:80.1%;--r:100%">
+            <button class="g" data-g="1" style="--l:0%;--r:18.2%" aria-label="Geschenk 1 öffnen" aria-pressed="false"></button>
+            <button class="g" data-g="2" style="--l:18.2%;--r:40.0%" aria-label="Geschenk 2 öffnen" aria-pressed="false"></button>
+            <button class="g" data-g="3" style="--l:40.0%;--r:62.5%" aria-label="Geschenk 3 öffnen" aria-pressed="false"></button>
+            <button class="g" data-g="4" style="--l:62.5%;--r:80.1%" aria-label="Geschenk 4 öffnen" aria-pressed="false"></button>
+            <button class="g" data-g="5" style="--l:80.1%;--r:100%" aria-label="Geschenk 5 öffnen" aria-pressed="false"></button>
+            <span class="wort-g w1" style="--x:10.1%;--von:calc(28cqw)">Entschuldigung</span>
+            <span class="wort-g w2" style="--x:29.3%;--von:24cqw;--t:18%">Zuneigung</span>
+            <span class="wort-g w3" style="--x:51.4%;--von:25cqw">schlechtes Gewissen</span>
+            <span class="wort-g w4" style="--x:71.6%;--von:17cqw;--t:18%">Wiedergutmachung</span>
+            <span class="wort-g w5" style="--x:89.2%;--von:27cqw">Dinge statt Sätze</span>
+          </div>
+        </div>
+        <p class="gs-hinweis">Tipp ein Geschenk an.</p>
+      </div>
+      <div class="variante v-turm">
+        <div class="turm">
+          <img src="bilder/geschenke-turm.webp" alt="" loading="lazy" width="876" height="1024">
+          <ul>
+            <li style="--i:4;--x:49.0%;--y:20.7%;--w:22.6cqw">Zuneigung</li>
+            <li style="--i:3;--x:49.1%;--y:35.4%;--w:27cqw">Entschuldigung</li>
+            <li style="--i:2;--x:51.9%;--y:49.4%;--w:28cqw">Dinge statt Sätze</li>
+            <li style="--i:1;--x:54.2%;--y:66.1%;--w:30.8cqw">Wiedergutmachung</li>
+            <li style="--i:0;--x:50.6%;--y:85.3%;--w:34.6cqw">schlechtes Gewissen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="anh-rahmen variante v-anhaenger">
         <div class="anh">
           <img src="bilder/anhaenger.webp" alt="" loading="lazy" width="1536" height="1024">
           <ul>
@@ -786,6 +861,24 @@ footer a:hover{color:var(--gelb)}
 
   /* Anhaenger: auf dem Handy mittig starten */
   const anhR = $('.anh-rahmen'); if (anhR) anhR.scrollLeft = (anhR.scrollWidth - anhR.clientWidth) / 2;
+
+  /* ENTWURF: Varianten-Umschalter fuer die Woerter */
+  const worte = $('#worte');
+  if (worte) {
+    const wahlKnoepfe = $$('.v-wahl button');
+    const setzeV = v => { worte.dataset.v = v; wahlKnoepfe.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); const r = $('.anh-rahmen'); if (r && v === 'anhaenger') r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; const gsS = $('.gs-scroll'); if (gsS && v === 'geschenke') gsS.scrollLeft = (gsS.scrollWidth - gsS.clientWidth) / 2; };
+    const q = new URLSearchParams(location.search).get('worte');
+    setzeV(['geschenke', 'turm', 'anhaenger'].includes(q) ? q : 'geschenke');
+    wahlKnoepfe.forEach(b => b.addEventListener('click', () => setzeV(b.dataset.v)));
+
+    /* Geschenke oeffnen: antippen oder nacheinander von selbst */
+    const gs = $('.gs'); let angetippt = false, auto = null;
+    const oeffne = n => { gs.classList.add('o' + n); const b = $(`.g[data-g="${n}"]`, gs); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Geschenk ' + n + ': ' + $('.w' + n, gs).textContent); };
+    $$('.g', gs).forEach(b => b.addEventListener('click', () => { angetippt = true; const n = b.dataset.g; if (gs.classList.contains('o' + n)) { gs.classList.remove('o' + n); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Geschenk ' + n + ' öffnen'); } else oeffne(n); }));
+    new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+      let n = 1; auto = setTimeout(function weiter() { if (angetippt || n > 5) return; oeffne(n++); auto = setTimeout(weiter, 900); }, 3500);
+    }), { threshold: .5 }).observe(gs);
+  }
 
   /* ---------- Gegenstände (Küche + Kammer) ---------- */
   function szeneVerbinden(szene, tafel) {
