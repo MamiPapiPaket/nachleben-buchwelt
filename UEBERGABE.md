@@ -1,0 +1,30 @@
+# Nachleben (Lou A. Probsthayn) - Buchwelt
+
+Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) plus `bilder/`, `downloads/`, `audio/`. Kein Build nötig, läuft als statische Seite auf Vercel.
+
+## Aufbau (nach Skript von Sonja)
+1. **Die Tür** - Tür öffnet sich beim Scrollen, „Tritt ein“ führt in die Küche. Ton nur nach Klick auf „Ton an“ (Klingeln einmal, per Web Audio erzeugt).
+2. **Die Küche** - Telefon, blaue Tasse, Salzstreuer (Frage, dann Antwort), Schlüssel, Kaffee + Apfelkuchen. Uhr 12:15 mit Minutenzeiger „PEER“, zittert einmal.
+3. **Das LOUxikon** - vier Post-its (pudelwohlen, blockweitwärts, Gärtlichkeit, schlingeln), schwingen beim Antippen. Link springt zum Newsletter-Block.
+4. **Die Kammer der Geschenke** - Toaster und Paket im freien Fach, danach die fünf Wörter.
+5. **Das Familienbrett** - nur Peer bewegt sich, vier Knöpfe, je eine Frage.
+6. **Der Hausbriefkasten** - Karte schaut heraus, herausziehen, umdrehen, PDF-Download.
+7. **Buch, Leseprobe, LOUxikon-Post** - Cover, Buchdaten, Vorbestellen, Newsletter-Block (`#louxikon-post`).
+
+## Für den ITler: noch offen
+- **Bestellen**: fester Knopf oben rechts / mobil unten zeigt laut Skript auf `#buch`. „Nachleben vorbestellen“ zeigt vorerst auf https://tell-verlag.de, echten Link eintragen.
+- **Newsletter**: Knopf „LOUxikon-Post bekommen“ ist ein Platzhalter (`data-platzhalter`), Anmeldung anbinden.
+- **Leseprobe**: Datei fehlt noch. Sobald sie da ist als `downloads/leseprobe-viertel-nach.pdf` ablegen, dann lädt der Knopf sie automatisch.
+- **Lous Aufnahme (Telefon)**: als `audio/lou-telefon.mp3` ablegen. Bis dahin öffnet „Hörer abnehmen“ den Text.
+- **Postkarte**: `downloads/nachleben-postkarte.pdf` ist Sonjas Version (hellblau).
+- **Impressum/Datenschutz** im Fuß zeigen auf tell-verlag.de, echte Unterseiten eintragen.
+- Erscheinungstermin steht nicht auf der Seite (noch unbekannt).
+
+## Bilder
+- Alle Bilder kommen aus `../bilder-lila/` (umgefärbt aus ChatGPT-Originalen), hier als WebP verkleinert.
+- `paket-zu.webp` fehlt noch. Wenn es da ist, einfach in `bilder/` legen, die Seite nutzt es automatisch (sonst zeigt sie das offene Paket).
+- Cover ist aus dem alten Umschlag-PDF umgefärbt. Wenn es die neue Cover-Datei gibt, `bilder/cover.webp` ersetzen.
+- Helen ist die Marten-Figur, etwas kleiner und heller.
+
+## Vorschau lokal
+Der Desktop-Ordner ist für den Vorschau-Server gesperrt (macOS). Vorschau läuft aus einer Kopie in `~/.vorschau/nachleben` (Port 8834). Nach Änderungen: `rsync -a --delete ~/Desktop/Nachleben-Buchwelt/seite/ ~/.vorschau/nachleben/`

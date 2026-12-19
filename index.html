@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachleben - Lou A. Probsthayn | TELL Verlag</title>
+<meta name="description" content="Peer ist tot. Aber aus dieser Familie ist er noch lange nicht verschwunden. Ein Besuch in der Welt des Romans „Nachleben“ von Lou A. Probsthayn.">
+<meta property="og:title" content="Nachleben - Lou A. Probsthayn">
+<meta property="og:description" content="Peer ist tot. Aber aus dieser Familie ist er noch lange nicht verschwunden.">
+<meta property="og:image" content="bilder/cover.webp">
+<meta name="theme-color" content="#2a0530">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bilder/tuer-zu.webp">
+<style>
+:root{
+  --nacht:#22042a;
+  --grund:#3a033c;
+  --lila:#a438c8;
+  --lila-dunkel:#811ca0;
+  --gelb:#fafc0b;
+  --creme:#eed1b5;
+  --text:#f3e6f2;
+  --leise:#c9a9cf;
+  --rand:rgba(238,209,181,.18);
+  --titel:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
+  --schrift:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--nacht);color:var(--text);font-family:var(--schrift);font-weight:300;font-size:18px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+.nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Körnung wie Druck */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Kopfzeile ---------- */
+.kopf{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,3vw,40px);pointer-events:none}
+.kopf > *{pointer-events:auto}
+.kopf::before{content:"";position:absolute;inset:0 0 -30px;background:linear-gradient(rgba(34,4,42,.92),rgba(34,4,42,0));opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+body.unterwegs .kopf::before{opacity:1}
+.marke{font-family:var(--titel);font-size:26px;letter-spacing:.06em;color:var(--gelb);text-decoration:none;line-height:1;opacity:0;transform:translateY(-6px);transition:.5s}
+.marke small{font-family:var(--schrift);font-size:12px;letter-spacing:.04em;color:var(--leise);font-weight:500;margin-left:10px}
+body.unterwegs .marke{opacity:1;transform:none}
+.kopf-rechts{display:flex;gap:12px;align-items:center}
+.ton{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:9px 14px;border:1px solid var(--rand);border-radius:99px;background:rgba(34,4,42,.6);backdrop-filter:blur(6px);color:var(--leise)}
+.ton svg{width:16px;height:16px}
+.ton[aria-pressed="true"]{color:var(--gelb);border-color:rgba(250,252,11,.5)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;padding:14px 26px;border-radius:99px;background:var(--gelb);color:var(--nacht);text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 24px rgba(250,252,11,.18)}
+.knopf:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(250,252,11,.3)}
+.knopf.leise{background:transparent;color:var(--gelb);border:1.5px solid var(--gelb);box-shadow:none}
+.knopf.leise:hover{background:rgba(250,252,11,.08)}
+.bestellen{font-size:14px;padding:11px 20px}
+@media (max-width:720px){
+  .bestellen{position:fixed;left:14px;right:14px;bottom:14px;padding:15px;font-size:16px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  .marke small{display:none}
+  body{padding-bottom:70px}
+}
+
+/* Raumanzeige */
+.raeume{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;list-style:none}
+.raeume a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;font-weight:500;color:var(--leise)}
+.raeume a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
+.raeume a::after{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--leise);transition:.25s}
+.raeume a:hover span,.raeume a:focus-visible span,.raeume a.aktiv span{opacity:1;transform:none}
+.raeume a.aktiv{color:var(--gelb)}
+.raeume a.aktiv::after{background:var(--gelb);border-color:var(--gelb);transform:scale(1.25)}
+@media (max-width:1100px){.raeume{display:none}}
+
+/* ---------- allgemein ---------- */
+section{position:relative}
+.raum{padding:clamp(90px,12vw,160px) clamp(18px,5vw,80px)}
+.innen{max-width:1240px;margin:0 auto}
+.schild{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lila);margin-bottom:18px}
+.gross{font-family:var(--titel);font-weight:400;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:.01em;color:var(--creme)}
+.gross em{font-style:normal;color:var(--gelb)}
+.satz{font-size:clamp(22px,2.6vw,32px);font-weight:300;line-height:1.35;color:var(--creme);max-width:24ch}
+.zitat{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:var(--text)}
+.zitat q{quotes:"„" "“"}
+.hinweis{font-size:14px;color:var(--leise)}
+
+/* Schreibmaschine */
+.tippen .z{opacity:0}
+.tippen.los .z{animation:taste .01s forwards;animation-delay:calc(var(--i) * 28ms)}
+@keyframes taste{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tippen .z{opacity:1!important;animation:none!important}}
+
+/* auftauchen */
+.auf{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.auf.da{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}}
+
+/* ---------- 1 Tür ---------- */
+#tuer{height:230vh;background:#1a0320}
+.tuer-buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tuer-bild{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
+.tuer-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.tuer-bild .offen{opacity:0}
+.tuer-licht{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(250,200,90,.0),rgba(26,3,32,.75) 70%),linear-gradient(transparent 50%,rgba(26,3,32,.75) 88%);pointer-events:none}
+.tuer-schwarz{position:absolute;inset:0;background:var(--nacht);opacity:0;pointer-events:none}
+.tuer-text{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,80px);text-align:center;padding:0 20px}
+.tuer-autor{font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--gelb);letter-spacing:.02em}
+.tuer-titel{font-family:var(--titel);font-size:clamp(84px,15vw,210px);line-height:.85;color:var(--gelb);letter-spacing:.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.tuer-satz{max-width:30ch;margin:18px auto 26px;font-size:clamp(18px,1.9vw,24px);line-height:1.4;color:var(--creme);text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.tuer-titel-oben{position:absolute;top:clamp(70px,12vh,130px);left:0;right:0;text-align:center}
+.scrollzeichen{display:block;margin:14px auto 0;font-size:13px;color:var(--leise)}
+.scrollzeichen::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--leise),transparent);animation:tropfen 2s infinite}
+@keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:720px){.tuer-titel-oben{top:80px}.tuer-text{bottom:96px}}
+
+/* ---------- 2 Küche ---------- */
+#kueche{background:linear-gradient(var(--nacht),#2c0434 30%,#2c0434 70%,var(--nacht))}
+.kueche-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.kueche-kopf .hinweis{max-width:30ch}
+.kueche-raster{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
+@media (max-width:980px){.kueche-raster{grid-template-columns:1fr}}
+.szene{position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.szene > img.hg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s}
+.szene.fokus > img.hg{filter:brightness(.55) saturate(.8)}
+.ding{position:absolute;padding:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .45s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));transform-origin:50% 100%}
+.ding img{width:100%;height:auto;pointer-events:none}
+button.ding::before{content:"";position:absolute;left:50%;top:-14%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 0 rgba(250,252,11,.6);animation:puls 2.6s infinite;opacity:.9;transition:opacity .3s}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(250,252,11,.55)}70%{box-shadow:0 0 0 12px rgba(250,252,11,0)}100%{box-shadow:0 0 0 0 rgba(250,252,11,0)}}
+@media (prefers-reduced-motion:reduce){.ding::before{animation:none}}
+.ding:hover{transform:translateY(-3%) scale(1.04)}
+.szene.fokus .ding{filter:brightness(.45) saturate(.6) drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.szene.fokus .ding::before{opacity:0}
+.szene .ding.an{filter:brightness(1.12) drop-shadow(0 0 18px rgba(250,230,140,.55)) drop-shadow(0 8px 8px rgba(0,0,0,.5));transform:translateY(-6%) scale(1.14);z-index:3}
+.ding.an::before{opacity:0}
+.lichtkegel{position:absolute;pointer-events:none;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.33),rgba(255,236,170,0) 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .5s,left .5s,top .5s;z-index:2}
+.szene.fokus .lichtkegel{opacity:1}
+
+.uhr{position:absolute;left:67.4%;top:3.5%;width:19.5%;aspect-ratio:552/560}
+.uhr img{width:100%;height:100%}
+.uhr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.zeiger-peer{transform-origin:50% 50%;transform-box:view-box}
+.uhr.zittern .zeiger-peer{animation:zittern .9s ease-in-out 1}
+@keyframes zittern{0%,100%{transform:rotate(0)}15%{transform:rotate(-2.5deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-1.5deg)}60%{transform:rotate(1deg)}75%{transform:rotate(-.5deg)}}
+
+.tafel{position:relative;min-height:320px;padding:30px 28px;border-radius:6px;background:rgba(58,3,60,.55);border:1px solid var(--rand)}
+.tafel .leer{color:var(--leise);font-size:16px}
+.tafel .leer strong{display:block;font-family:var(--titel);font-weight:400;font-size:34px;line-height:1;color:var(--creme);margin-bottom:12px;letter-spacing:.02em}
+.eintrag{display:none}
+.eintrag.offen{display:block;animation:rein .45s ease}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eintrag h3{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lila);margin-bottom:14px}
+.eintrag p+p{margin-top:12px}
+.eintrag .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.eintrag .knopf{font-size:14px;padding:11px 18px}
+.passage{margin-top:18px;padding-top:16px;border-top:1px solid var(--rand);font-size:16px;line-height:1.6}
+.passage p+p{margin-top:10px}
+.schliessen{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;color:var(--leise)}
+.schliessen:hover{color:var(--gelb)}
+.viertel{margin-top:44px;text-align:center}
+.viertel .gross{font-size:clamp(40px,6vw,84px)}
+
+
+@media (max-width:720px){
+  .szene{margin-left:calc(-1 * clamp(18px,5vw,80px));margin-right:calc(-1 * clamp(18px,5vw,80px));border-radius:0}
+  button.ding::after{content:"";position:absolute;inset:-12px -8px}
+  button.ding::before{width:8px;height:8px;margin-left:-4px}
+  .tafel{min-height:0}
+  .kueche-kopf,.kammer-kopf{margin-bottom:22px}
+  .brett-flaeche{margin:0 -14px}
+  .figur .name{font-size:9px;padding:1px 5px;bottom:-15px;letter-spacing:.06em}
+}
+/* ---------- 3 LOUxikon ---------- */
+#louxikon{background:var(--nacht);overflow:hidden}
+.wand{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin:60px 0 50px;align-items:start}
+@media (max-width:980px){.wand{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.wand{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}}
+.zettel{position:relative;text-align:left;aspect-ratio:1;padding:26px 22px 20px;background:var(--gelb);color:#2a0530;box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 -30px 40px rgba(180,170,0,.18);transform:rotate(var(--r,0deg)) translateY(var(--y,0));transform-origin:50% 0;transition:box-shadow .3s;font-weight:400;display:flex;flex-direction:column}
+.zettel::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(238,209,181,.55);transform:rotate(-3deg)}
+.zettel.auf.da,.zettel.auf{transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
+.zettel.auf{opacity:0;transition:opacity .8s}
+.zettel.auf.da{opacity:1}
+.zettel:nth-child(1){--r:-4deg;--y:10px}
+.zettel:nth-child(2){--r:3deg;--y:-14px}
+.zettel:nth-child(3){--r:-2deg;--y:22px}
+.zettel:nth-child(4){--r:5deg;--y:0px}
+@media (max-width:560px){.zettel{aspect-ratio:auto;min-height:220px;--y:0px!important}}
+.zettel b{font-size:clamp(21px,1.9vw,27px);font-weight:700;line-height:1.05;letter-spacing:-.01em;word-break:break-word;hyphens:manual}
+.zettel i{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 12px;opacity:.75}
+.zettel span{font-size:16px;line-height:1.4}
+.zettel.schwing{animation:schwing 1.4s cubic-bezier(.2,.7,.3,1)}
+@keyframes schwing{0%{transform:rotate(var(--r)) translateY(var(--y))}20%{transform:rotate(calc(var(--r) - 9deg)) translateY(calc(var(--y) - 22px)) rotateX(22deg)}45%{transform:rotate(calc(var(--r) + 6deg)) translateY(var(--y)) rotateX(-6deg)}70%{transform:rotate(calc(var(--r) - 3deg)) translateY(var(--y))}100%{transform:rotate(var(--r)) translateY(var(--y))}}
+@media (prefers-reduced-motion:reduce){.zettel.schwing{animation:none}}
+.zum-louxikon{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--gelb);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.zum-louxikon:hover{gap:14px}
+
+/* ---------- 4 Kammer ---------- */
+#kammer{background:linear-gradient(var(--nacht),#2b0431)}
+.kammer-kopf{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:34px}
+@media (max-width:760px){.kammer-kopf{grid-template-columns:1fr}}
+.kammer-raster{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
+@media (max-width:980px){.kammer-raster{grid-template-columns:1fr}}
+.paket-notiz{position:absolute;left:50%;bottom:62%;width:150%;padding:10px 12px;background:var(--creme);color:#2a0530;font-size:clamp(10px,1vw,14px);line-height:1.3;font-weight:500;text-align:center;transform:translate(-50%,30%) scale(.4);opacity:0;transition:.6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none;z-index:4}
+.ding.an .paket-notiz{opacity:1;transform:translate(-50%,0) scale(1)}
+.worte{position:relative;min-height:360px;margin-top:80px;text-align:center}
+.worte .satz{margin:0 auto;max-width:22ch;font-size:clamp(28px,3.4vw,46px)}
+.wort{position:absolute;left:var(--x);top:var(--t);padding:8px 16px;border-radius:3px;background:var(--lila-dunkel);color:var(--creme);font-weight:500;font-size:clamp(14px,1.4vw,19px);transform:translate(-50%,0) rotate(var(--r)) scale(0);transition:transform .55s cubic-bezier(.3,1.6,.5,1);transition-delay:var(--d);white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.wort::before{content:"";position:absolute;left:-7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--creme);box-shadow:0 0 0 3px var(--lila-dunkel)}
+.worte.da .wort{transform:translate(-50%,0) rotate(var(--r)) scale(1)}
+@media (prefers-reduced-motion:reduce){.wort{transform:translate(-50%,0) rotate(var(--r)) scale(1);transition:none}}
+@media (max-width:700px){
+  .worte{min-height:0}
+  .worte .liste{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+  .wort{position:relative;left:auto;top:auto;transform:rotate(var(--r)) scale(0)}
+  .worte.da .wort{transform:rotate(var(--r)) scale(1)}
+}
+
+/* ---------- 5 Familienbrett ---------- */
+#brett{background:radial-gradient(ellipse at 50% 60%,#3a0640,var(--nacht) 70%)}
+.brett-kopf{text-align:center;max-width:760px;margin:0 auto 20px}
+.brett-kopf .zitat{margin-top:18px;color:var(--creme)}
+.brett-flaeche{position:relative;max-width:900px;margin:0 auto;aspect-ratio:1100/733}
+.brett-flaeche > img{position:absolute;inset:0;width:100%;height:100%}
+.figur{position:absolute;left:var(--x);top:var(--y);height:calc(var(--h) * 38%);transform:translate(-50%,-96%);transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1);z-index:var(--z);pointer-events:none;width:max-content}
+.figur img{height:100%;width:auto;filter:drop-shadow(10px 8px 6px rgba(20,0,20,.45))}
+.figur .name{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--creme);white-space:nowrap;background:rgba(34,4,42,.7);padding:2px 8px;border-radius:3px}
+.figur.peer .name{color:var(--nacht);background:var(--gelb)}
+.figur.peer.hopsen img{animation:hops .9s ease}
+@keyframes hops{40%{transform:translateY(-14%)}}
+.brett-steuer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:48px}
+.brett-steuer button{padding:11px 18px;border:1.5px solid var(--rand);border-radius:99px;font-size:15px;font-weight:500;color:var(--creme);transition:.2s}
+.brett-steuer button:hover{border-color:var(--gelb)}
+.brett-steuer button[aria-pressed="true"]{background:var(--gelb);border-color:var(--gelb);color:var(--nacht)}
+.frage{min-height:3.2em;margin:34px auto 0;text-align:center;max-width:26ch;font-size:clamp(24px,2.8vw,36px);line-height:1.25;color:var(--creme);font-weight:300}
+
+/* ---------- 6 Briefkasten ---------- */
+#briefkasten{background:linear-gradient(var(--nacht),#2a0430)}
+.post-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+@media (max-width:860px){.post-raster{grid-template-columns:1fr}}
+.kasten{position:relative;max-width:420px;margin:0 auto;width:100%}
+.kasten > img{position:relative;z-index:2;width:100%}
+.schlitz{position:absolute;z-index:3;left:18%;right:18%;top:-60%;height:calc(60% + 41.5%);overflow:hidden;pointer-events:none}
+.karte-ecke{position:absolute;left:12%;width:60%;aspect-ratio:3/2;bottom:0;background:var(--creme);transform:translateY(96%) rotate(-3deg);transition:transform 1.1s cubic-bezier(.3,1.2,.5,1);box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+.karte-ecke::after{content:"";position:absolute;right:8%;top:10%;width:14%;aspect-ratio:1;border:1.5px dashed rgba(42,5,48,.35)}
+.kasten.lockt .karte-ecke{transform:translateY(74%) rotate(-3deg)}
+.kasten.raus .karte-ecke{transform:translateY(-30%) rotate(-8deg);opacity:0;transition:transform .7s ease-in,opacity .4s .3s}
+.post-text .zitat{font-size:clamp(22px,2.4vw,30px);color:var(--creme);line-height:1.35;margin-bottom:30px}
+.karten-buehne{perspective:1400px;margin:10px 0 26px;max-width:520px}
+.karte{position:relative;aspect-ratio:3/2;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.karte.gedreht{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6ead9;color:#2a0530;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:7% 7.5%;overflow:hidden}
+.seite.vorne{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
+.seite.vorne .klein{position:absolute;top:8%;left:7.5%;font-size:clamp(9px,1.1vw,12px);font-weight:700;letter-spacing:.18em}
+.seite.vorne .klein.unten{top:auto;bottom:8%;font-weight:500;letter-spacing:.02em}
+.seite.vorne p.gross{font-family:var(--schrift);font-weight:700;font-size:clamp(22px,3.2vw,38px);line-height:1.05;color:#2a0530;letter-spacing:-.02em}
+.seite.vorne svg{width:78%;justify-self:center}
+.seite.hinten{transform:rotateY(180deg);display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.seite.hinten .links{border-right:1px solid rgba(42,5,48,.3)}
+.seite.hinten .rechts{display:flex;flex-direction:column;justify-content:flex-end;gap:16%;padding-bottom:6%}
+.seite.hinten .marke-feld{position:absolute;top:9%;right:7.5%;width:17%;aspect-ratio:5/6;border:1.5px solid rgba(42,5,48,.35)}
+.seite.hinten .linie{border-bottom:1px solid rgba(42,5,48,.35);height:1px}
+.karte-zu{opacity:0;transform:translateY(40px) scale(.92);transition:.8s cubic-bezier(.3,1.2,.5,1);pointer-events:none}
+.karte-zu.da{opacity:1;transform:none;pointer-events:auto}
+.post-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.ohne-bewegung .karten-buehne{display:grid;gap:18px;max-width:520px}
+.ohne-bewegung .karte{transform:none!important;aspect-ratio:auto}
+.ohne-bewegung .seite{position:relative;transform:none!important;aspect-ratio:3/2;backface-visibility:visible}
+.ohne-bewegung .karte-zu{opacity:1;transform:none}
+.ohne-bewegung .nur-bewegt{display:none}
+.schreib{font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--creme);margin-bottom:22px;max-width:30ch}
+.schreib strong{font-weight:600;color:var(--gelb)}
+
+/* ---------- 7 Buch ---------- */
+#buch{background:radial-gradient(ellipse at 30% 40%,#4a0a50,var(--grund) 45%,var(--nacht))}
+.buch-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
+@media (max-width:860px){.buch-raster{grid-template-columns:1fr}}
+.cover-wrap{perspective:1600px;max-width:430px;margin:0 auto;width:100%}
+.cover{position:relative;transform:rotateY(-14deg) rotateX(3deg);transition:transform .8s ease;box-shadow:-24px 34px 70px rgba(0,0,0,.6);border-radius:2px 5px 5px 2px}
+.cover:hover{transform:rotateY(-4deg)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08),transparent);z-index:2;pointer-events:none}
+.cover img{width:100%;border-radius:2px 5px 5px 2px}
+.buch-text .gross{margin-bottom:22px}
+.buch-text .satz{margin-bottom:30px}
+.buchdaten{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:15px;margin:8px 0 34px;padding:20px 0;border-top:1px solid var(--rand);border-bottom:1px solid var(--rand)}
+.buchdaten dt{color:var(--leise)}
+.buchdaten dd{color:var(--text)}
+.buch-knoepfe{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.buch-knoepfe .unter{font-size:13px;color:var(--leise);margin-top:-6px}
+.leseprobe-zeile{margin-bottom:40px}
+.leseprobe-zeile .satz{margin-bottom:18px}
+
+.post{margin-top:clamp(80px,10vw,140px);display:grid;grid-template-columns:auto 1fr;gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(30px,4vw,56px);border-radius:8px;background:linear-gradient(135deg,rgba(129,28,160,.35),rgba(58,3,60,.4));border:1px solid var(--rand)}
+@media (max-width:760px){.post{grid-template-columns:1fr}}
+.post-stapel{position:relative;width:180px;height:180px}
+.post-stapel div{position:absolute;inset:0;background:var(--gelb);box-shadow:0 10px 24px rgba(0,0,0,.4);padding:20px 18px;color:#2a0530}
+.post-stapel div:nth-child(1){transform:rotate(-8deg) translate(-8px,6px);background:#e5e70a}
+.post-stapel div:nth-child(2){transform:rotate(5deg) translate(6px,-2px);background:#eef00b}
+.post-stapel div:nth-child(3){transform:rotate(-1deg)}
+.post-stapel b{display:block;font-size:22px;font-weight:700;line-height:1}
+.post-stapel span{display:block;margin-top:8px;font-size:13px;line-height:1.35}
+.post h2{font-family:var(--titel);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:.95;color:var(--creme);margin-bottom:14px}
+.post p{max-width:52ch;margin-bottom:24px}
+
+footer{padding:50px clamp(18px,5vw,80px) 60px;border-top:1px solid var(--rand);font-size:14px;color:var(--leise)}
+footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gelb)}
+
+.meldung{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--creme);color:var(--nacht);padding:12px 20px;border-radius:8px;font-size:15px;font-weight:500;transition:.35s;pointer-events:none;max-width:90vw;text-align:center}
+.meldung.da{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){.meldung{bottom:90px}}
+</style>
+</head>
+<body>
+
+<a class="nur-sr" href="#kueche">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <a class="marke" href="#tuer" aria-label="Nachleben, zurück zur Tür">Nachleben<small>Lou A. Probsthayn</small></a>
+  <div class="kopf-rechts">
+    <button class="ton" id="ton" aria-pressed="false" title="Ton an oder aus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="welle" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" opacity=".35"/></svg>
+      <span id="ton-text">Ton aus</span>
+    </button>
+    <!-- Ziel laut Skript: Buchbereich. Der ITler setzt später den echten Bestelllink. -->
+    <a class="knopf bestellen" href="#buch">Buch vorbestellen</a>
+  </div>
+</header>
+
+<nav aria-label="Räume">
+<ol class="raeume">
+  <li><a href="#tuer"><span>Die Tür</span></a></li>
+  <li><a href="#kueche"><span>Die Küche</span></a></li>
+  <li><a href="#louxikon"><span>Das LOUxikon</span></a></li>
+  <li><a href="#kammer"><span>Die Kammer der Geschenke</span></a></li>
+  <li><a href="#brett"><span>Das Familienbrett</span></a></li>
+  <li><a href="#briefkasten"><span>Der Briefkasten</span></a></li>
+  <li><a href="#buch"><span>Das Buch</span></a></li>
+</ol>
+</nav>
+
+<main>
+
+<!-- ============ 1 DIE TÜR ============ -->
+<section id="tuer" aria-label="Die Tür">
+  <div class="tuer-buehne">
+    <div class="tuer-bild" id="tuer-bild">
+      <img class="zu" src="bilder/tuer-zu.webp" alt="Eine geschlossene Wohnungstür in einem dunklen Hausflur.">
+      <img class="offen" src="bilder/tuer-auf.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="tuer-licht"></div>
+    <div class="tuer-titel-oben" id="tuer-kopf">
+      <p class="tuer-autor">Lou A. Probsthayn</p>
+      <h1 class="tuer-titel">Nachleben</h1>
+    </div>
+    <div class="tuer-text" id="tuer-text">
+      <p class="tuer-satz tippen" data-tippen>Peer ist tot. Aber aus dieser Familie ist er noch lange nicht verschwunden.</p>
+      <a class="knopf" href="#kueche" id="eintreten">Tritt ein</a>
+      <span class="scrollzeichen" aria-hidden="true">oder scrollen</span>
+    </div>
+    <div class="tuer-schwarz" id="tuer-schwarz"></div>
+  </div>
+</section>
+
+<!-- ============ 2 DIE KÜCHE ============ -->
+<section id="kueche" class="raum" aria-labelledby="kueche-titel">
+  <div class="innen">
+    <div class="kueche-kopf auf">
+      <div>
+        <span class="schild">Raum zwei</span>
+        <h2 class="gross" id="kueche-titel">Die Küche</h2>
+      </div>
+      <p class="hinweis">Tipp einen Gegenstand an. Du musst nicht alles finden.</p>
+    </div>
+
+    <div class="kueche-raster">
+      <div class="szene auf" id="kueche-szene">
+        <img class="hg" src="bilder/kueche.webp" alt="Eine Küche bei Nacht: Küchenzeile mit warmem Licht, ein leicht abgerückter Stuhl, ein Tisch mit Tischdecke. An der Wand eine Uhr." loading="lazy">
+        <div class="lichtkegel" aria-hidden="true"></div>
+
+        <div class="uhr" id="uhr" role="img" aria-label="Die Wanduhr zeigt viertel nach zwölf. Der Minutenzeiger ist das Wort PEER.">
+          <img src="bilder/uhr-ohne-zeiger.webp" alt="" loading="lazy">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <!-- Stundenzeiger knapp hinter der 12 -->
+            <g transform="rotate(7.5 50 50.6)"><rect x="48.3" y="30" width="3.4" height="22" rx="1.7" fill="#2a0530"/></g>
+            <!-- Minutenzeiger: das Wort PEER, zeigt auf die 3 -->
+            <g class="zeiger-peer">
+              <rect x="47" y="48.2" width="4" height="4.8" rx="1" fill="#2a0530"/>
+              <text x="50.6" y="55.4" font-family="Bebas Neue, Impact, sans-serif" font-size="17" letter-spacing=".4" fill="#2a0530">PEER</text>
+              <path d="M77.6 48.6 L83 50.6 L77.6 52.6 Z" fill="#2a0530"/>
+            </g>
+            <circle cx="50" cy="50.6" r="2.6" fill="#a438c8" stroke="#2a0530" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <button class="ding" data-ding="telefon" style="left:2.6%;bottom:45.6%;width:12.6%" aria-label="Telefon" aria-controls="tafel-kueche"><img src="bilder/telefon.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="tasse" style="left:17.4%;bottom:45.8%;width:6.6%" aria-label="Blaue Tasse" aria-controls="tafel-kueche"><img src="bilder/tasse-blau.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="salz" style="left:26.2%;bottom:45.8%;width:3.1%" aria-label="Salzstreuer" aria-controls="tafel-kueche"><img src="bilder/salzstreuer.webp" alt="" loading="lazy"></button>
+        <span class="ding" style="left:29.9%;bottom:45.8%;width:3.1%;pointer-events:none" aria-hidden="true"><img src="bilder/pfefferstreuer.webp" alt="" loading="lazy"></span>
+        <button class="ding" data-ding="schluessel" style="left:35%;bottom:45.4%;width:6.4%" aria-label="Schlüssel" aria-controls="tafel-kueche"><img src="bilder/schluessel.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="kuchen" style="left:66.5%;bottom:46%;width:9.8%" aria-label="Kaffee" aria-controls="tafel-kueche"><img src="bilder/kaffee.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="kuchen" style="left:78.5%;bottom:46%;width:12.5%" aria-label="Apfelkuchen" aria-controls="tafel-kueche"><img src="bilder/apfelkuchen.webp" alt="" loading="lazy"></button>
+      </div>
+
+      <div class="tafel auf" id="tafel-kueche" aria-live="polite">
+        <div class="leer" id="tafel-leer">
+          <strong>Kaffee, Kuchen, ein freier Stuhl.</strong>
+          Auf dem Tisch und auf der Küchenzeile liegen Dinge, die Peer berührt, verschenkt oder mitgenommen hat. Tipp sie an.
+        </div>
+
+        <div class="eintrag" data-eintrag="tasse">
+          <h3>Die blaue Tasse</h3>
+          <p class="zitat tippen"><q>Da ist Peer</q>, sagte Hanna auf 14 Jahre alt. <q>Die hat er euch mal zum Einzug geschenkt.</q> Sie hob eine blaue Tasse hoch.</p>
+        </div>
+
+        <div class="eintrag" data-eintrag="telefon">
+          <h3>Das Telefon</h3>
+          <p class="zitat tippen"><q>Das Samsung der Senioren</q>, hatte Ole sich das Ding da erklärt.</p>
+          <div class="knoepfe">
+            <button class="knopf" id="hoerer">Hörer abnehmen</button>
+            <button class="knopf leise" id="text-lesen" aria-expanded="false" aria-controls="passage">Text lesen</button>
+          </div>
+          <div class="passage" id="passage" hidden>
+            <p>Er hatte Ole, seinem Sohn, erklären müssen, wie sich das anwählte, das unbekannte Ding aus einer fernen, industriellen Dimension.</p>
+            <p><q>Das Samsung der Senioren</q>, hatte Ole sich das Ding da erklärt.</p>
+            <p><q>Stimmt, das ist die Großmutter aller Gespräche</q>, bestätigte ihm Marten die Generationsfrage Technik.</p>
+            <p><q>Du bist alt</q>, meinte Ole. Und dann tauschten sie ein Vater-Sohn-Lachen aus, an das sie sich erinnern würden, immer natürlich. <q>Weißt du noch, wie wir gemeinsam gelacht haben?</q>, würde Ole in einem sehr viel Später zu Marten sagen.</p>
+          </div>
+        </div>
+
+        <div class="eintrag" data-eintrag="kuchen">
+          <h3>Apfelkuchen und Kaffee</h3>
+          <p class="zitat tippen"><q>Ich wusste nicht, ob man das mit dem Kaffee und Kuchen jetzt schon macht</q>, unklarte Traudl.</p>
+        </div>
+
+        <div class="eintrag" data-eintrag="salz">
+          <h3>Der Salzstreuer</h3>
+          <p class="zitat tippen"><q>Hast du den Salzstreuer gesehen?</q></p>
+          <div class="knoepfe"><button class="knopf leise" id="salz-antwort" aria-expanded="false" aria-controls="salz-text">Antwort anzeigen</button></div>
+          <p class="zitat" id="salz-text" hidden style="margin-top:16px"><q>Peer sicherte den stibitzten Salzstreuer neben den Pfefferstreuer.</q></p>
+        </div>
+
+        <div class="eintrag" data-eintrag="schluessel">
+          <h3>Der Schlüssel</h3>
+          <p class="zitat tippen"><q>Ich habe meinen Schlüssel verloren.</q></p>
+          <p class="zitat">Es war nicht einmal seiner gewesen.</p>
+        </div>
+
+        <button class="schliessen" id="tafel-zu" hidden aria-label="Text schließen">×</button>
+      </div>
+    </div>
+
+    <div class="viertel auf">
+      <p class="gross tippen" data-tippen>Es ist viertel nach <em>Peer.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 DAS LOUXIKON ============ -->
+<section id="louxikon" class="raum" aria-labelledby="louxikon-titel">
+  <div class="innen">
+    <span class="schild auf">Das LOUxikon</span>
+    <h2 class="gross auf" id="louxikon-titel">Manche Gefühle brauchen erst ein <em>neues Wort.</em></h2>
+
+    <div class="wand">
+      <button class="zettel auf" aria-label="pudelwohlen, Verb: Sich rundum wohlfühlen, als wäre man genau dort, wo man hingehört.">
+        <b>pudelwohlen</b><i>Verb</i><span>Sich rundum wohlfühlen, als wäre man genau dort, wo man hingehört.</span>
+      </button>
+      <button class="zettel auf" aria-label="blockweitwärts, Adverb: Weiter weg, in Richtung anderer Häuserblöcke.">
+        <b>blockweitwärts</b><i>Adverb</i><span>Weiter weg, in Richtung anderer Häuserblöcke.</span>
+      </button>
+      <button class="zettel auf" aria-label="Gärtlichkeit, die, Substantiv: Gefühl von Kleingarten und Sommerfrische.">
+        <b>Gärtlichkeit</b><i>die; Substantiv</i><span>Gefühl von Kleingarten und Sommerfrische.</span>
+      </button>
+      <button class="zettel auf" aria-label="schlingeln, Verb: Sich in Gedanken mit kleinen Ausflüchten um die Wahrheit herumbewegen.">
+        <b>schlingeln</b><i>Verb</i><span>Sich in Gedanken mit kleinen Ausflüchten um die Wahrheit herumbewegen.</span>
+      </button>
+    </div>
+
+    <a class="zum-louxikon auf" href="#louxikon-post">Zum LOUxikon <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ============ 4 DIE KAMMER DER GESCHENKE ============ -->
+<section id="kammer" class="raum" aria-labelledby="kammer-titel">
+  <div class="innen">
+    <div class="kammer-kopf auf">
+      <div>
+        <span class="schild">Raum vier</span>
+        <h2 class="gross" id="kammer-titel">Die Kammer der Geschenke</h2>
+      </div>
+      <p class="satz" style="font-size:clamp(20px,2vw,26px)">Schau Dich um.</p>
+    </div>
+
+    <div class="kammer-raster">
+      <div class="szene auf" id="kammer-szene">
+        <img class="hg" src="bilder/kammer.webp" alt="Ein vollgestopftes Regal in einer Abstellkammer: Geschenkkartons, Schleifen, aufgerissenes Geschenkpapier und mehrere Toaster. Auf einem Toaster sitzt halb verdeckt eine alte Kinderpuppe." loading="lazy">
+        <div class="lichtkegel" aria-hidden="true"></div>
+        <button class="ding" data-ding="toaster" style="left:67.4%;bottom:44.8%;width:15.2%" aria-label="Toaster" aria-controls="tafel-kammer"><img src="bilder/toaster.webp" alt="" loading="lazy"></button>
+        <button class="ding" data-ding="paket" style="left:83.2%;bottom:44.8%;width:14.2%" aria-label="Paket öffnen" aria-controls="tafel-kammer">
+          <img src="bilder/paket-zu.webp" data-zu="bilder/paket-zu.webp" data-auf="bilder/paket-auf.webp" onerror="this.onerror=null;this.src=this.dataset.auf" alt="" loading="lazy">
+          <span class="paket-notiz" aria-hidden="true">Das ist die Wilhelm-Sprache. Das alles ist Vater.</span>
+        </button>
+      </div>
+
+      <div class="tafel auf" id="tafel-kammer" aria-live="polite">
+        <div class="leer">
+          <strong>Kartons, Schleifen, Toaster.</strong>
+          Und eine Puppe, die auf einem Toaster sitzt. Tipp den Toaster oder das Paket im freien Fach an.
+        </div>
+        <div class="eintrag" data-eintrag="toaster">
+          <h3>Der Toaster</h3>
+          <p class="zitat tippen"><q>Ich würde dazu Toaster sagen.</q> Helen zählte fünf Toaster.</p>
+        </div>
+        <div class="eintrag" data-eintrag="paket">
+          <h3>Das Paket</h3>
+          <p class="zitat tippen"><q>Das ist die Wilhelm-Sprache. Das alles ist Vater.</q></p>
+        </div>
+        <button class="schliessen" hidden aria-label="Text schließen">×</button>
+      </div>
+    </div>
+
+    <div class="worte" id="worte">
+      <p class="satz auf">Was schenken wir, wenn uns die Worte fehlen?</p>
+      <div class="liste">
+        <span class="wort" style="--x:14%;--t:46%;--r:-6deg;--d:.1s">Entschuldigung</span>
+        <span class="wort" style="--x:84%;--t:18%;--r:5deg;--d:.35s">Zuneigung</span>
+        <span class="wort" style="--x:30%;--t:78%;--r:3deg;--d:.6s">schlechtes Gewissen</span>
+        <span class="wort" style="--x:74%;--t:66%;--r:-4deg;--d:.85s">Wiedergutmachung</span>
+        <span class="wort" style="--x:52%;--t:94%;--r:-1deg;--d:1.1s">Dinge statt Sätze</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 DAS FAMILIENBRETT ============ -->
+<section id="brett" class="raum" aria-labelledby="brett-titel">
+  <div class="innen">
+    <div class="brett-kopf auf">
+      <span class="schild">Das Familienbrett</span>
+      <h2 class="gross" id="brett-titel" style="font-size:clamp(40px,5.6vw,78px)">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
+      <p class="zitat"><q>Sich selbst setzte Peer in ihre Mitte.</q></p>
+    </div>
+
+    <div class="brett-flaeche auf" id="brett-flaeche" role="img" aria-label="Ein rundes Holzbrett mit Spielfiguren: Marten, Helen, Hanna und Ole stehen im Kreis. Peer, in Gelb, steht dazwischen.">
+      <img src="bilder/brett.webp" alt="" loading="lazy">
+      <div class="figur" style="--x:36%;--y:40%;--h:1;--z:2"><img src="bilder/figur-marten.webp" alt=""><span class="name">Marten</span></div>
+      <div class="figur" style="--x:64%;--y:40%;--h:.93;--z:2"><img src="bilder/figur-marten.webp" alt="" style="filter:brightness(1.1) saturate(.8) drop-shadow(10px 8px 6px rgba(20,0,20,.45))"><span class="name">Helen</span></div>
+      <div class="figur" style="--x:35%;--y:67%;--h:.82;--z:6"><img src="bilder/figur-hanna.webp" alt=""><span class="name">Hanna</span></div>
+      <div class="figur" style="--x:65%;--y:67%;--h:.72;--z:6"><img src="bilder/figur-ole.webp" alt=""><span class="name">Ole</span></div>
+      <div class="figur peer" id="peer" style="--x:50%;--y:55%;--h:1;--z:4"><img src="bilder/figur-peer.webp" alt=""><span class="name">Peer</span></div>
+    </div>
+
+    <div class="brett-steuer" role="group" aria-label="Wohin stellst Du Peer?">
+      <button data-platz="mitte" aria-pressed="true">In der Mitte</button>
+      <button data-platz="links" aria-pressed="false">Am Rand links</button>
+      <button data-platz="rechts" aria-pressed="false">Am Rand rechts</button>
+      <button data-platz="aussen" aria-pressed="false">Außerhalb</button>
+    </div>
+    <p class="frage" id="frage" aria-live="polite">Darf man sich seinen Platz in einer Familie selbst nehmen?</p>
+  </div>
+</section>
+
+<!-- ============ 6 HAUSBRIEFKASTEN ============ -->
+<section id="briefkasten" class="raum" aria-labelledby="post-titel">
+  <div class="innen post-raster" id="post-raster">
+    <div class="kasten auf" id="kasten">
+      <div class="schlitz" aria-hidden="true"><div class="karte-ecke"></div></div>
+      <img src="bilder/briefkasten.webp" alt="Ein alter lila Hausbriefkasten. Eine Postkarte ragt aus dem Schlitz." loading="lazy">
+    </div>
+
+    <div class="post-text">
+      <span class="schild auf">Der Hausbriefkasten</span>
+      <h2 class="nur-sr" id="post-titel">Der Hausbriefkasten</h2>
+      <p class="zitat auf"><q>Man konnte einen ganzen Tag mit einem Brief erledigen.</q></p>
+
+      <div class="post-knoepfe nur-bewegt">
+        <button class="knopf" id="karte-ziehen">Karte herausziehen</button>
+        <button class="knopf leise" id="karte-drehen" hidden aria-pressed="false">Karte umdrehen</button>
+      </div>
+
+      <div class="karte-zu" id="karte-zu" hidden>
+        <div class="karten-buehne">
+          <div class="karte" id="karte">
+            <div class="seite vorne" aria-label="Vorderseite der Postkarte">
+              <span class="klein">POST AUS NACHLEBEN</span>
+              <p class="gross">Er hatte einen Tag eingemacht.</p>
+              <svg viewBox="0 0 120 170" aria-hidden="true">
+                <rect x="22" y="6" width="76" height="20" rx="4" fill="#3a033c"/>
+                <g stroke="#eed1b5" stroke-width="1.4">
+                  <line x1="32" y1="11" x2="32" y2="21"/><line x1="41" y1="11" x2="41" y2="21"/><line x1="50" y1="11" x2="50" y2="21"/><line x1="59" y1="11" x2="59" y2="21"/><line x1="68" y1="11" x2="68" y2="21"/><line x1="77" y1="11" x2="77" y2="21"/><line x1="86" y1="11" x2="86" y2="21"/>
+                </g>
+                <path d="M30 26v8c0 6-10 9-10 18v96c0 9 7 16 16 16h48c9 0 16-7 16-16V52c0-9-10-12-10-18v-8" fill="none" stroke="#3a033c" stroke-width="2.2"/>
+                <circle cx="60" cy="96" r="20" fill="#fafc0b" stroke="#d9c400" stroke-width="1"/>
+                <g stroke="#a438c8" stroke-width="1.6" stroke-linecap="round">
+                  <line x1="60" y1="64" x2="60" y2="70"/><line x1="60" y1="122" x2="60" y2="128"/><line x1="28" y1="96" x2="34" y2="96"/><line x1="86" y1="96" x2="92" y2="96"/>
+                  <line x1="37" y1="73" x2="41.5" y2="77.5"/><line x1="78.5" y1="114.5" x2="83" y2="119"/><line x1="37" y1="119" x2="41.5" y2="114.5"/><line x1="78.5" y1="77.5" x2="83" y2="73"/>
+                </g>
+              </svg>
+              <span class="klein unten">Lou A. Probsthayn / TELL Verlag</span>
+            </div>
+            <div class="seite hinten" aria-label="Rückseite der Postkarte, leer, mit Anschriftenlinien und Briefmarkenfeld">
+              <div class="links"></div>
+              <div class="rechts"><div class="linie"></div><div class="linie"></div><div class="linie"></div><div class="linie"></div></div>
+              <div class="marke-feld"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="schreib auf">An wen hast Du gerade gedacht? <strong>Schreib dieser Person. Ein Satz reicht.</strong></p>
+      <a class="knopf auf" href="downloads/nachleben-postkarte.pdf" download>Postkarte zum Ausdrucken herunterladen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 LESEPROBE, BUCH, NEWSLETTER ============ -->
+<section id="buch" class="raum" aria-labelledby="buch-titel">
+  <div class="innen">
+    <div class="buch-raster">
+      <div class="cover-wrap auf">
+        <div class="cover"><img src="bilder/cover.webp" alt="Buchcover Nachleben von Lou A. Probsthayn: lila Stühle in Reihen auf dunklem Grund, auf einem sitzt eine gelbe Figur." loading="lazy"></div>
+      </div>
+
+      <div class="buch-text">
+        <div class="leseprobe-zeile auf">
+          <p class="satz">Hier kannst Du Peer begegnen.</p>
+          <div class="buch-knoepfe">
+            <a class="knopf leise" href="downloads/leseprobe-viertel-nach.pdf" data-platzhalter="Die Leseprobe „Viertel nach“ ist bald hier zu finden." download>Leseprobe herunterladen</a>
+            <span class="unter">Probekapitel: „Viertel nach“</span>
+          </div>
+        </div>
+
+        <span class="schild auf">Roman</span>
+        <h2 class="gross auf" id="buch-titel"><em>Nachleben</em></h2>
+        <p class="satz auf">Peer ist tot. Für seinen Bruder ist die Geschichte damit nicht vorbei.</p>
+
+        <dl class="buchdaten auf">
+          <dt>Autor</dt><dd>Lou A. Probsthayn</dd>
+          <dt>Verlag</dt><dd>TELL Verlag</dd>
+          <dt>ISBN</dt><dd>978-3-67684-011-8</dd>
+          <dt>Preis</dt><dd>22,00 € (D) / 22,70 € (A)</dd>
+        </dl>
+
+        <div class="buch-knoepfe auf">
+          <!-- Der ITler ersetzt den Link durch den echten Bestellweg. -->
+          <a class="knopf" href="https://tell-verlag.de" target="_blank" rel="noopener">Nachleben vorbestellen</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="post auf" id="louxikon-post">
+      <div class="post-stapel" aria-hidden="true">
+        <div></div><div></div>
+        <div><b>LOU&shy;xikon</b></div>
+      </div>
+      <div>
+        <h2>Post aus dem LOUxikon</h2>
+        <p>Der Autor Lou A. Probsthayn erfindet Wörter, wenn die vorhandenen nicht ausreichen. Hol Dir Einträge aus dem LOUxikon und erfahre, was es Neues zu Nachleben gibt.</p>
+        <!-- Newsletter-Anbindung macht der ITler. -->
+        <a class="knopf" href="#louxikon-post" data-platzhalter="Hier kommt die Anmeldung zur LOUxikon-Post hin.">LOUxikon-Post bekommen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="innen">
+    <span>© 2027 TELL Verlag GmbH · <a href="https://tell-verlag.de" target="_blank" rel="noopener">tell-verlag.de</a></span>
+    <nav aria-label="Rechtliches"><a href="https://tell-verlag.de" target="_blank" rel="noopener">Impressum</a><a href="https://tell-verlag.de" target="_blank" rel="noopener">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<div class="meldung" id="meldung" role="status"></div>
+<audio id="lou-audio" src="audio/lou-telefon.mp3" preload="none"></audio>
+
+<script>
+(() => {
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Meldung ---------- */
+  const meldung = $('#meldung'); let mt;
+  const melde = t => { meldung.textContent = t; meldung.classList.add('da'); clearTimeout(mt); mt = setTimeout(() => meldung.classList.remove('da'), 3200); };
+
+  /* ---------- Schreibmaschine ---------- */
+  function vorbereiten(el) {
+    if (el.dataset.bereit) return; el.dataset.bereit = 1;
+    let i = 0;
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const ch of c.textContent) { const s = document.createElement('span'); s.className = 'z'; s.style.setProperty('--i', i++); s.textContent = ch; frag.appendChild(s); }
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    };
+    walk(el);
+  }
+  function tippe(el) {
+    if (ruhig) return;
+    vorbereiten(el); el.classList.remove('los'); void el.offsetWidth; el.classList.add('los');
+  }
+
+  /* ---------- Auftauchen beim Scrollen ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('da');
+    $$('[data-tippen]', e.target).forEach(tippe);
+    if (e.target.matches('[data-tippen]')) tippe(e.target);
+    io.unobserve(e.target);
+  }), { threshold: .2 });
+  $$('.auf, .worte').forEach(el => io.observe(el));
+  $$('.auf [data-tippen]').forEach(el => !ruhig && vorbereiten(el));
+
+  /* ---------- Ton ---------- */
+  let tonAn = false, klingelte = false, ctx;
+  const tonBtn = $('#ton');
+  tonBtn.addEventListener('click', () => {
+    tonAn = !tonAn;
+    tonBtn.setAttribute('aria-pressed', tonAn);
+    $('#ton-text').textContent = tonAn ? 'Ton an' : 'Ton aus';
+    $('.welle', tonBtn).setAttribute('opacity', tonAn ? '1' : '.35');
+    if (tonAn && !klingelte && scrollY < innerHeight * 1.2) { klingelte = true; klingeln(); }
+  });
+  function klingeln() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = ctx.currentTime + .05, g = ctx.createGain(); g.connect(ctx.destination); g.gain.value = 0;
+      [440, 480].forEach(f => { const o = ctx.createOscillator(); o.frequency.value = f; o.type = 'sine'; o.connect(g); o.start(t0); o.stop(t0 + 2.3); });
+      for (let k = 0; k < 2; k++) { const s = t0 + k * 1.2; for (let j = 0; j < 9; j++) { g.gain.setValueAtTime(.12, s + j * .05); g.gain.setValueAtTime(0, s + j * .05 + .025); } }
+    } catch (e) {}
+  }
+
+  /* ---------- Szene 1: Tür ---------- */
+  const tuer = $('#tuer'), tBild = $('#tuer-bild'), tOffen = $('.offen', tBild), tSchwarz = $('#tuer-schwarz'), tText = $('#tuer-text'), tKopf = $('#tuer-kopf');
+  function tuerScroll() {
+    const h = tuer.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, scrollY / h));
+    const auf = Math.min(1, p / .35);
+    tOffen.style.opacity = auf;
+    const zoom = Math.max(0, (p - .3) / .7);
+    tBild.style.transform = ruhig ? '' : `scale(${1 + zoom * zoom * 2.6})`;
+    tSchwarz.style.opacity = Math.max(0, (p - .72) / .28);
+    tText.style.opacity = 1 - Math.min(1, p / .25);
+    tKopf.style.opacity = 1 - Math.min(1, p / .3);
+    document.body.classList.toggle('unterwegs', p > .25);
+  }
+  $('#eintreten').addEventListener('click', e => {
+    e.preventDefault();
+    if (ruhig) { location.hash = 'kueche'; return; }
+    tOffen.style.transition = 'opacity .6s'; tOffen.style.opacity = 1;
+    setTimeout(() => { tOffen.style.transition = ''; $('#kueche').scrollIntoView({ behavior: 'smooth' }); }, 500);
+  });
+  setTimeout(() => tippe($('.tuer-satz')), 500);
+
+  /* ---------- Gegenstände (Küche + Kammer) ---------- */
+  function szeneVerbinden(szene, tafel) {
+    const leer = $('.leer', tafel), zu = $('.schliessen', tafel), kegel = $('.lichtkegel', szene);
+    const dinge = $$('button.ding', szene);
+    function schliessen() {
+      dinge.forEach(d => { d.classList.remove('an'); d.setAttribute('aria-expanded', 'false'); });
+      $$('.eintrag', tafel).forEach(e => e.classList.remove('offen'));
+      szene.classList.remove('fokus'); leer.hidden = false; zu.hidden = true;
+      const pk = $('[data-ding="paket"] img', szene); if (pk) pk.src = pk.dataset.zu;
+    }
+    dinge.forEach(d => d.addEventListener('click', () => {
+      const name = d.dataset.ding, war = d.classList.contains('an');
+      schliessen();
+      if (war) return;
+      dinge.filter(x => x.dataset.ding === name).forEach(x => { x.classList.add('an'); x.setAttribute('aria-expanded', 'true'); });
+      szene.classList.add('fokus');
+      const r = d.getBoundingClientRect(), s = szene.getBoundingClientRect();
+      kegel.style.left = ((r.left + r.width / 2 - s.left) / s.width * 100) + '%';
+      kegel.style.top = ((r.top + r.height / 2 - s.top) / s.height * 100) + '%';
+      const e = $(`[data-eintrag="${name}"]`, tafel);
+      leer.hidden = true; zu.hidden = false; e.classList.add('offen');
+      $$('.tippen', e).forEach(tippe);
+      if (name === 'paket') { const img = $('img', d); img.src = img.dataset.auf; }
+      if (matchMedia('(max-width:980px)').matches) setTimeout(() => tafel.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }), 120);
+    }));
+    zu.addEventListener('click', schliessen);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
+  }
+  szeneVerbinden($('#kueche-szene'), $('#tafel-kueche'));
+  szeneVerbinden($('#kammer-szene'), $('#tafel-kammer'));
+
+  // Telefon
+  const passage = $('#passage'), lesen = $('#text-lesen'), audio = $('#lou-audio');
+  lesen.addEventListener('click', () => { passage.hidden = !passage.hidden; lesen.setAttribute('aria-expanded', !passage.hidden); lesen.textContent = passage.hidden ? 'Text lesen' : 'Text schließen'; });
+  $('#hoerer').addEventListener('click', () => {
+    if (!audio.paused) { audio.pause(); $('#hoerer').textContent = 'Hörer abnehmen'; return; }
+    audio.play().then(() => { $('#hoerer').textContent = 'Hörer auflegen'; })
+      .catch(() => { melde('Lous Aufnahme folgt. Bis dahin kannst Du die Stelle hier lesen.'); passage.hidden = false; lesen.setAttribute('aria-expanded', 'true'); lesen.textContent = 'Text schließen'; });
+  });
+  audio.addEventListener('ended', () => $('#hoerer').textContent = 'Hörer abnehmen');
+
+  // Salz
+  $('#salz-antwort').addEventListener('click', e => { const t = $('#salz-text'); t.hidden = false; e.currentTarget.hidden = true; tippe(t); });
+
+  // Uhr zittert einmal
+  const uhr = $('#uhr');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !ruhig) { setTimeout(() => uhr.classList.add('zittern'), 600); o.disconnect(); } }), { threshold: .9 }).observe(uhr);
+
+  /* ---------- Post-its ---------- */
+  $$('.zettel').forEach(z => z.addEventListener('click', () => { z.classList.remove('schwing'); void z.offsetWidth; z.classList.add('schwing'); }));
+
+  /* ---------- Familienbrett ---------- */
+  const plaetze = {
+    mitte:  { x: 50, y: 55, z: 4, f: 'Darf man sich seinen Platz in einer Familie selbst nehmen?' },
+    links:  { x: 10, y: 54, z: 5, f: 'Wann wird der Wunsch nach Nähe zur Grenzüberschreitung?' },
+    rechts: { x: 90, y: 52, z: 5, f: 'Gehört man zu einer Familie, weil man verwandt ist?' },
+    aussen: { x: 99, y: 104, z: 9, f: 'Wer entscheidet, wer dazugehört?' }
+  };
+  const peer = $('#peer'), frage = $('#frage');
+  $$('.brett-steuer button').forEach(b => b.addEventListener('click', () => {
+    const p = plaetze[b.dataset.platz];
+    $$('.brett-steuer button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    peer.style.setProperty('--x', p.x + '%'); peer.style.setProperty('--y', p.y + '%'); peer.style.setProperty('--z', p.z);
+    peer.classList.remove('hopsen'); void peer.offsetWidth; peer.classList.add('hopsen');
+    frage.textContent = p.f; tippe(frage);
+  }));
+
+  /* ---------- Briefkasten ---------- */
+  const kasten = $('#kasten'), karteZu = $('#karte-zu'), karte = $('#karte'), drehen = $('#karte-drehen');
+  if (ruhig) { $('#post-raster').classList.add('ohne-bewegung'); karteZu.hidden = false; }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => kasten.classList.add('lockt'), 400); o.disconnect(); } }), { threshold: .6 }).observe(kasten);
+  $('#karte-ziehen').addEventListener('click', e => {
+    kasten.classList.add('raus'); e.currentTarget.hidden = true; drehen.hidden = false;
+    setTimeout(() => { karteZu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => karteZu.classList.add('da'))); }, 350);
+  });
+  drehen.addEventListener('click', () => { const g = karte.classList.toggle('gedreht'); drehen.setAttribute('aria-pressed', g); drehen.textContent = g ? 'Vorderseite zeigen' : 'Karte umdrehen'; });
+
+  /* ---------- Platzhalter-Links (fehlende Dateien) ---------- */
+  $$('[data-platzhalter]').forEach(a => a.addEventListener('click', async e => {
+    const href = a.getAttribute('href');
+    if (href.startsWith('#')) { e.preventDefault(); melde(a.dataset.platzhalter); return; }
+    e.preventDefault();
+    try { const r = await fetch(href, { method: 'HEAD' }); if (r.ok) { location.href = href; return; } } catch (x) {}
+    melde(a.dataset.platzhalter);
+  }));
+
+  /* ---------- Raumanzeige ---------- */
+  const links = $$('.raeume a');
+  const raumIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('aktiv', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section').forEach(s => raumIO.observe(s));
+
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tuerScroll(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', tuerScroll);
+  tuerScroll();
+})();
+</script>
+</body>
+</html>
