@@ -22,7 +22,7 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 
 ## Bilder
 - Alle Bilder kommen aus `../bilder-lila/` (umgefärbt aus ChatGPT-Originalen), hier als WebP verkleinert.
-- `paket-zu.webp` fehlt noch. Wenn es da ist, einfach in `bilder/` legen, die Seite nutzt es automatisch (sonst zeigt sie das offene Paket).
+- `paket-zu.webp` ist da (19.12.). Die weinrote Seitenwand wurde von Hand in Pappbraun geändert statt mit umfaerben.py.
 - Cover stammt aus dem neuen Umschlag (Bild vom 19.12., nur 480 px breit). Für scharfe Darstellung die Druckdatei als großes Bild nachliefern.
 - Helen ist die Marten-Figur, etwas kleiner und heller.
 
