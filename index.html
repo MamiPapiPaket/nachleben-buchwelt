@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#2a0530">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="bilder/tuer-zu.webp">
 <style>
 :root{
@@ -226,14 +226,14 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .anh{position:relative;container-type:inline-size;aspect-ratio:3/2;-webkit-mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%);mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 72%,transparent 100%)}
 .anh img{display:block;width:100%;height:100%}
 .anh ul{list-style:none;margin:0;padding:0}
-.anh li{position:absolute;left:var(--x);top:var(--y);width:13.2cqw;transform:translate(-50%,-50%) rotate(var(--r));text-align:center;font-weight:800;font-size:2.15cqw;line-height:1.12;color:#2e0530;mix-blend-mode:multiply;opacity:0;transition:opacity 1.2s ease;transition-delay:calc(.4s + var(--i) * .35s);hyphens:manual}
-.worte.da .anh li{opacity:.9}
-@media (prefers-reduced-motion:reduce){.anh li{opacity:.9;transition:none}}
+.anh li{position:absolute;left:var(--x);top:var(--y);width:24cqw;transform:translate(-50%,-50%) rotate(calc(var(--r) - 90deg));text-align:center;font-weight:800;font-size:2.45cqw;line-height:1.08;color:#1c0220;letter-spacing:.01em;opacity:0;transition:opacity 1.2s ease;transition-delay:calc(.4s + var(--i) * .35s);hyphens:manual}
+.worte.da .anh li{opacity:1}
+@media (prefers-reduced-motion:reduce){.anh li{opacity:1;transition:none}}
 @media (max-width:760px){
   .anh-rahmen{overflow-x:auto;margin:24px -20px 0;padding:0 10px;scrollbar-width:none}
   .anh-rahmen::-webkit-scrollbar{display:none}
   .anh{width:760px}
-  .anh li{font-size:2.5cqw;width:13cqw}
+  .anh li{font-size:2.6cqw;width:24cqw}
 }
 
 /* ---------- 5 Familienbrett ---------- */
@@ -552,11 +552,11 @@ footer a:hover{color:var(--gelb)}
         <div class="anh">
           <img src="bilder/anhaenger.webp" alt="" loading="lazy" width="1536" height="1024">
           <ul>
-            <li style="--i:0;--x:14.2%;--y:66%;--r:7deg">Entschul&shy;digung</li>
-            <li style="--i:1;--y:69%;--x:32.4%;--r:1.5deg">Zuneigung</li>
-            <li style="--i:2;--x:50.8%;--y:72%;--r:1.5deg">schlechtes Gewissen</li>
-            <li style="--i:3;--x:69%;--y:69%;--r:-5deg">Wieder&shy;gut&shy;machung</li>
-            <li style="--i:4;--x:86.6%;--y:64%;--r:-9deg">Dinge statt Sätze</li>
+            <li style="--i:0;--x:14.4%;--y:67.5%;--r:7deg">Entschuldigung</li>
+            <li style="--i:1;--y:71%;--x:32.4%;--r:1.5deg">Zuneigung</li>
+            <li style="--i:2;--x:50.8%;--y:74%;--r:1.5deg">schlechtes Gewissen</li>
+            <li style="--i:3;--x:68.8%;--y:70.5%;--r:-5deg;font-size:2.2cqw">Wiedergutmachung</li>
+            <li style="--i:4;--x:86.2%;--y:66%;--r:-9deg">Dinge statt Sätze</li>
           </ul>
         </div>
       </div>
