@@ -28,7 +28,8 @@
   --schrift:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--nacht);color:var(--text);font-family:var(--schrift);font-weight:300;font-size:18px;line-height:1.6;overflow-x:hidden}
 img{display:block;max-width:100%}
@@ -63,6 +64,8 @@ body.unterwegs .marke{opacity:1;transform:none}
   .bestellen{position:fixed;left:14px;right:14px;bottom:14px;padding:15px;font-size:16px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
   .marke small{display:none}
   body{padding-bottom:70px}
+  .bestellen{transition:opacity .3s,transform .3s}
+  body.bei-post .bestellen{opacity:0;transform:translateY(20px);pointer-events:none}
 }
 
 /* Raumanzeige */
@@ -234,7 +237,7 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 #louxikon{background:var(--nacht);overflow:hidden}
 .wand{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin:36px auto 34px;align-items:start;max-width:min(100%,calc((100svh - 330px) * 4.4))}
 @media (max-width:980px){.wand{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.wand{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}}
+@media (max-width:560px){.wand{grid-template-columns:1fr;max-width:290px;margin-left:auto;margin-right:auto}}
 .zettel{position:relative;text-align:left;aspect-ratio:1;padding:11% 10% 10%;background:linear-gradient(175deg,#fbdc63 0%,#fde57f 22%,#feeb94 100%);color:#22182a;box-shadow:2px 3px 0 rgba(0,0,0,.08),6px 14px 22px rgba(0,0,0,.4);transform:rotate(var(--r,0deg)) translateY(var(--y,0));transform-origin:50% 0;font-weight:400;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
 .zettel::after{content:"";position:absolute;right:0;bottom:0;width:12%;height:12%;background:linear-gradient(135deg,#f3cf52 0%,#f7d968 48%,rgba(0,0,0,0) 50%);box-shadow:-2px -2px 3px rgba(0,0,0,.12)}
 .zettel.auf.da,.zettel.auf{transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
@@ -432,7 +435,7 @@ footer a:hover{color:var(--gelb)}
       <span id="ton-text">Ton aus</span>
     </button>
     <!-- Bis Nachleben vorbestellbar ist: zur LOUxikon-Anmeldung. Ab Vorbestell-Start wieder "Buch vorbestellen" mit Ziel #buch. -->
-    <a class="knopf bestellen" href="#louxikon-post">Bescheid bekommen</a>
+    <a class="knopf bestellen" href="#louxikon-post">LOUxikon-Post bekommen</a>
   </div>
 </header>
 
@@ -749,7 +752,7 @@ footer a:hover{color:var(--gelb)}
 
         <div class="buch-knoepfe auf">
           <!-- Bis Nachleben vorbestellbar ist: zur LOUxikon-Anmeldung. Ab Vorbestell-Start: "Nachleben vorbestellen" mit echtem Bestelllink. -->
-          <a class="knopf" href="#louxikon-post">Bescheid bekommen, wenn es losgeht</a>
+          <a class="knopf" href="#louxikon-post">Erinnere mich, wenn es vorbestellbar ist</a>
           <a class="knopf leise" href="downloads/leseprobe-viertel-nach.pdf" data-platzhalter="Die Leseprobe „Viertel nach“ ist bald hier zu finden." download>Leseprobe herunterladen</a>
         </div>
         <p class="leseprobe-satz auf">Hier kannst Du Peer begegnen: Probekapitel „Viertel nach“.</p>
@@ -897,6 +900,9 @@ footer a:hover{color:var(--gelb)}
   });
   setTimeout(() => tippe($('.tuer-satz')), 500);
 
+  /* Fester Knopf verschwindet, wenn die Anmeldung selbst zu sehen ist */
+  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('bei-post', e.isIntersecting)), { threshold: .3 }).observe($('#louxikon-post'));
+
   /* Post-its: nach dem Ankleben bleibt die Animation aus */
   $$('.zettel').forEach(z => z.addEventListener('animationend', e => { if (e.animationName === 'ankleben') z.classList.add('klebt'); }));
 
@@ -923,7 +929,7 @@ footer a:hover{color:var(--gelb)}
     $$('.g', gs).forEach(b => b.addEventListener('click', () => { angetippt = true; const n = b.dataset.g; if (gs.classList.contains('o' + n)) { gs.classList.remove('o' + n); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Geschenk ' + n + ' öffnen'); } else oeffne(n); }));
     new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
       let n = 1; auto = setTimeout(function weiter() { if (angetippt || n > 5) return; oeffne(n++); auto = setTimeout(weiter, 900); }, 3500);
-    }), { threshold: .5 }).observe(gs);
+    }), { threshold: .25 }).observe(gs);
   }
 
   /* ---------- Gegenstände (Küche + Kammer) ---------- */
