@@ -228,8 +228,19 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .zettel{position:relative;text-align:left;aspect-ratio:1;padding:11% 10% 10%;background:linear-gradient(175deg,#fbdc63 0%,#fde57f 22%,#feeb94 100%);color:#22182a;box-shadow:2px 3px 0 rgba(0,0,0,.08),6px 14px 22px rgba(0,0,0,.4);transform:rotate(var(--r,0deg)) translateY(var(--y,0));transform-origin:50% 0;font-weight:400;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
 .zettel::after{content:"";position:absolute;right:0;bottom:0;width:12%;height:12%;background:linear-gradient(135deg,#f3cf52 0%,#f7d968 48%,rgba(0,0,0,0) 50%);box-shadow:-2px -2px 3px rgba(0,0,0,.12)}
 .zettel.auf.da,.zettel.auf{transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
-.zettel.auf{opacity:0;transition:opacity .8s}
-.zettel.auf.da{opacity:1}
+.zettel.auf{opacity:0;transition:none}
+.zettel.auf.da{opacity:1;animation:ankleben .75s cubic-bezier(.25,.8,.35,1) both;animation-delay:var(--d,0s)}
+.zettel:nth-child(1){--d:.1s}.zettel:nth-child(2){--d:.45s}.zettel:nth-child(3){--d:.8s}.zettel:nth-child(4){--d:1.15s}
+/* Zettel kommt von vorne, wird angedrueckt und klebt */
+@keyframes ankleben{
+  0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) translate(-14px,calc(var(--y) - 46px)) scale(1.22);box-shadow:4px 10px 0 rgba(0,0,0,.05),22px 46px 50px rgba(0,0,0,.35)}
+  55%{opacity:1;transform:rotate(calc(var(--r) + 1.5deg)) translateY(var(--y)) scale(.96);box-shadow:1px 2px 0 rgba(0,0,0,.1),3px 7px 10px rgba(0,0,0,.45)}
+  75%{transform:rotate(calc(var(--r) - .5deg)) translateY(var(--y)) scale(1.01)}
+  100%{opacity:1;transform:rotate(var(--r)) translateY(var(--y)) scale(1);box-shadow:2px 3px 0 rgba(0,0,0,.08),6px 14px 22px rgba(0,0,0,.4)}
+}
+.zettel.auf.da.klebt{animation:none}
+.zettel.auf.da.schwing{animation:schwing 1.4s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.zettel.auf.da,.zettel.auf.da.schwing{animation:none}}
 .zettel:nth-child(1){--r:-3deg;--y:8px}
 .zettel:nth-child(2){--r:2deg;--y:-12px}
 .zettel:nth-child(3){--r:-1.5deg;--y:18px}
@@ -873,6 +884,9 @@ footer a:hover{color:var(--gelb)}
     setTimeout(() => { tOffen.style.transition = ''; $('#kueche').scrollIntoView({ behavior: 'smooth' }); }, 500);
   });
   setTimeout(() => tippe($('.tuer-satz')), 500);
+
+  /* Post-its: nach dem Ankleben bleibt die Animation aus */
+  $$('.zettel').forEach(z => z.addEventListener('animationend', e => { if (e.animationName === 'ankleben') z.classList.add('klebt'); }));
 
   /* Gegenstaende einbetten: Bodenschatten und Tonung je Bild */
   $$('.ding').forEach(d => {
