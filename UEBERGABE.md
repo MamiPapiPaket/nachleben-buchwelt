@@ -49,3 +49,10 @@ Die Newsletterstrecke (liegt in `../Von Sonja /Newsletterstrecke_Nachleben.md`) 
 Weitere: `#tasse`, `#toaster`, `#uhr`.
 
 Wichtig für die Anmeldung: Laut Strecke bekommt jede Person, die sich einträgt, auch den allgemeinen TELL.-Newsletter. Das muss im Anmeldeformular stehen.
+
+## Tempo (21.12.2026, Grundsatz: Webseiten laufen auch auf schwachen Geräten flüssig)
+- Große Bilder haben eine 1200-px-Fassung fürs Handy (`kueche-1200.webp`, `kammer-1200.webp`, per `srcset`). Neue große Hintergrundbilder bitte genauso anlegen.
+- Alle Bilder `decoding="async"`, alles unterhalb der Tür `loading="lazy"`.
+- Das Leuchten der Gegenstände läuft nur, solange die Szene zu sehen ist (`.im-bild`).
+- Schwache Geräte (wenig Speicher, wenige Kerne, Datensparen) bekommen die Klasse `sparsam`: ruhiges Leuchten, keine Körnung.
+- Die Tür rechnet beim Scrollen nur, wenn sich ihr Fortschritt ändert.
