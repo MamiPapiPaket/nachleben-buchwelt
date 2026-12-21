@@ -98,6 +98,11 @@ section{position:relative}
 .auf{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .auf.da{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}}
+.einfahren{--dx:-110px}
+.einfahren.rechts{--dx:110px}
+.auf.einfahren,.auf .einfahren{opacity:0;transform:translateX(var(--dx));transition:opacity .9s ease .1s,transform 1.3s cubic-bezier(.16,.84,.3,1) .1s}
+.auf.einfahren.da,.auf.da .einfahren{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.auf.einfahren,.auf .einfahren{opacity:1;transform:none;transition:none}}
 
 /* ---------- 1 Tür ---------- */
 #tuer{height:180vh;background:#1a0320}
@@ -117,10 +122,15 @@ section{position:relative}
 @media (prefers-reduced-motion:no-preference){
   #kueche{margin-top:-100vh;margin-top:-100svh;background:transparent!important;z-index:2;pointer-events:none;min-height:100vh;min-height:100svh}
   #kueche > .innen{pointer-events:auto}
+  @media (min-width:721px){
+    #kueche{min-height:calc(100svh + 45vh);justify-content:flex-start}
+    #kueche > .innen{position:sticky;top:clamp(76px,10vh,96px)}
+  }
   #kueche > .innen{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
   body.in-kueche #kueche > .innen{opacity:1;visibility:visible;transition:opacity .5s ease}
   #kueche .szene{box-shadow:none}
   body.in-kueche #tuer .tuer-kueche{opacity:0!important;transition:opacity .2s .45s}
+  body.in-kueche .tuer-buehne{visibility:hidden;transition:visibility 0s .8s}
 }
 .scrollzeichen{display:block;margin:14px auto 0;font-size:13px;color:var(--leise)}
 .scrollzeichen::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--leise),transparent);animation:tropfen 2s infinite}
@@ -556,7 +566,7 @@ footer a:hover{color:var(--gelb)}
 <section id="louxikon" class="raum" aria-labelledby="louxikon-titel">
   <div class="innen">
     <span class="schild auf">Das LOUxikon</span>
-    <h2 class="gross auf" id="louxikon-titel" style="font-size:clamp(40px,5vw,76px)">Manche Gefühle brauchen erst ein <em>neues Wort.</em></h2>
+    <h2 class="gross auf einfahren" id="louxikon-titel" style="font-size:clamp(40px,5vw,76px)">Manche Gefühle brauchen erst ein <em>neues Wort.</em></h2>
 
     <div class="wand">
       <button class="zettel auf" aria-label="pudelwohlen, Verb: Sich rundum wohlfühlen, als wäre man genau dort, wo man hingehört.">
@@ -582,7 +592,7 @@ footer a:hover{color:var(--gelb)}
   <div class="innen">
     <div class="kammer-kopf auf">
       <div>
-        <h2 class="gross" id="kammer-titel">Die Kammer der Geschenke</h2>
+        <h2 class="gross einfahren" id="kammer-titel">Die Kammer der Geschenke</h2>
       </div>
       <p class="satz" style="font-size:clamp(20px,2vw,26px)">Schau Dich um.</p>
     </div>
@@ -621,7 +631,7 @@ footer a:hover{color:var(--gelb)}
 <section id="geschenke-worte" class="raum" aria-labelledby="worte-titel">
   <div class="innen">
     <div class="worte" id="worte">
-      <h2 class="gross auf" id="worte-titel">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h2>
+      <h2 class="gross auf einfahren rechts" id="worte-titel">Was schenken wir, wenn uns die <em>Worte</em> fehlen?</h2>
       <div class="v-geschenke">
         <div class="gs-scroll">
           <div class="gs">
@@ -654,7 +664,7 @@ footer a:hover{color:var(--gelb)}
   <div class="innen brett-raster">
     <div class="brett-kopf auf">
       <span class="schild">Das Familienbrett</span>
-      <h2 class="gross" id="brett-titel">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
+      <h2 class="gross einfahren" id="brett-titel">Peer hat sein Leben lang nach seinem <em>Platz</em> gesucht.</h2>
       <p class="zitat">„Sich selbst setzte Peer in ihre Mitte.“</p>
     </div>
 
@@ -725,7 +735,7 @@ footer a:hover{color:var(--gelb)}
 
       <div class="buch-text">
         <span class="schild auf">Roman</span>
-        <h2 class="gross auf" id="buch-titel"><em>Nachleben</em></h2>
+        <h2 class="gross auf einfahren rechts" id="buch-titel"><em>Nachleben</em></h2>
         <p class="satz auf">Peer ist tot. Für seinen Bruder ist die Geschichte damit nicht vorbei.</p>
 
         <dl class="buchdaten auf">
@@ -757,7 +767,7 @@ footer a:hover{color:var(--gelb)}
         <div class="u-marke"></div>
       </div>
       <div>
-        <h2>Post aus dem LOUxikon</h2>
+        <h2 class="einfahren rechts">Post aus dem LOUxikon</h2>
         <p>Der Autor Lou A. Probsthayn erfindet Wörter, wenn die vorhandenen nicht ausreichen. Hol Dir Einträge aus dem LOUxikon und erfahre, was es Neues zu Nachleben gibt.</p>
         <!-- Newsletter-Anbindung macht der ITler. -->
         <a class="knopf" href="#louxikon-post" data-platzhalter="Hier kommt die Anmeldung zur LOUxikon-Post hin.">LOUxikon-Post bekommen</a>
