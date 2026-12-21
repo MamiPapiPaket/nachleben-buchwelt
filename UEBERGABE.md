@@ -17,7 +17,7 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 - **Leseprobe**: Datei fehlt noch. Sobald sie da ist als `downloads/leseprobe-viertel-nach.pdf` ablegen, dann lädt der Knopf sie automatisch.
 - **Lous Aufnahme (Telefon)**: als `audio/lou-telefon.mp3` ablegen. Bis dahin öffnet „Hörer abnehmen“ den Text.
 - **Postkarte**: `downloads/nachleben-postkarte.pdf` ist Sonjas Version (hellblau).
-- **Impressum/Datenschutz** im Fuß zeigen auf tell-verlag.de, echte Unterseiten eintragen.
+- **Impressum/Datenschutz** im Fuß zeigen auf tell-verlag.de/impressum und tell-verlag.de/datenschutz.
 - Erscheinungstermin steht nicht auf der Seite (noch unbekannt).
 
 ## Bilder
