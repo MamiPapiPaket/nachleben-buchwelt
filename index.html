@@ -121,8 +121,8 @@ section{position:relative}
 .tuer-satz{max-width:30ch;margin:18px auto 26px;font-size:clamp(18px,1.9vw,24px);line-height:1.4;color:var(--creme);text-shadow:0 2px 20px rgba(0,0,0,.8)}
 .tuer-titel-oben{position:absolute;top:clamp(100px,19vh,200px);left:0;right:0;text-align:center}
 .tuer-kueche{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:clip-path,left,top,width,height;pointer-events:none}
-/* Die Kueche liegt ueber dem Ende der Tuer: Das grosse Kuechenbild schrumpft genau auf das Bild im Raum */
-@media (prefers-reduced-motion:no-preference){
+/* Die Kueche liegt ueber dem Ende der Tuer: Das grosse Kuechenbild schrumpft genau auf das Bild im Raum (nur ab Tablet) */
+@media (prefers-reduced-motion:no-preference) and (min-width:721px){
   #kueche{margin-top:-100vh;margin-top:-100svh;background:transparent!important;z-index:2;pointer-events:none;min-height:100vh;min-height:100svh}
   #kueche > .innen{pointer-events:auto}
   @media (min-width:721px){
@@ -138,7 +138,9 @@ section{position:relative}
 .scrollzeichen{display:block;margin:14px auto 0;font-size:13px;color:var(--leise)}
 .scrollzeichen::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--leise),transparent);animation:tropfen 2s infinite}
 @keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:720px){.tuer-titel-oben{top:80px}.tuer-text{bottom:96px}}
+@media (max-width:720px){.tuer-titel-oben{top:80px}.tuer-text{bottom:96px}
+  /* Handy: nur die Tuer geht auf, danach normal weiter zur Kueche */
+  #tuer{height:140vh;height:140svh}.tuer-kueche{display:none}}
 
 /* ---------- 2 Küche ---------- */
 #kueche{background:linear-gradient(var(--nacht),#2c0434 30%,#2c0434 70%,var(--nacht))}
@@ -182,12 +184,15 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 .gs.o1 .b1,.gs.o2 .b2,.gs.o3 .b3,.gs.o4 .b4,.gs.o5 .b5{opacity:1}
 .gs.o1 .w1,.gs.o2 .w2,.gs.o3 .w3,.gs.o4 .w4,.gs.o5 .w5{opacity:1;transform:translate(-50%,0) scale(1)}
 .gs-hinweis{text-align:center;font-size:15px;opacity:.7;margin-top:8px}
+.gs-hinweis .nur-handy{display:none}
 @media (prefers-reduced-motion:reduce){.gs .offen-bild,.gs .wort-g{transition:none}}
 @media (max-width:760px){
   .v-geschenke .gs-scroll{overflow-x:auto;margin:0 -20px;padding:0 10px;scrollbar-width:none}
   .v-geschenke .gs-scroll::-webkit-scrollbar{display:none}
-  .gs{width:760px;max-width:none}
-  .gs .wort-g{font-size:2.3cqw}
+  .gs{width:calc(56svh * 1.83);min-width:640px;max-width:none}
+  .gs .wort-g{font-size:3.1cqw;width:19cqw}
+  .gs-hinweis .nur-handy{display:inline}
+  .gs-hinweis .nicht-handy{display:none}
 }
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(250,252,11,.55)}70%{box-shadow:0 0 0 12px rgba(250,252,11,0)}100%{box-shadow:0 0 0 0 rgba(250,252,11,0)}}
 @media (prefers-reduced-motion:reduce){.ding::before{animation:none}}
@@ -658,7 +663,7 @@ footer a:hover{color:var(--gelb)}
             <span class="wort-g w5" style="--x:89.2%;--von:27cqw">Dinge statt Sätze</span>
           </div>
         </div>
-        <p class="gs-hinweis">Tipp ein Geschenk an.</p>
+        <p class="gs-hinweis"><span class="nur-handy">Wisch zur Seite und tipp </span><span class="nicht-handy">Tipp </span>ein Geschenk an.</p>
       </div>
     </div>
   </div>
@@ -859,6 +864,17 @@ footer a:hover{color:var(--gelb)}
   function tuerScroll() {
     const h = tuer.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, scrollY / h));
+    if (innerWidth <= 720) {
+      /* Handy: Tuer oeffnet sich, ein kleiner Schritt nach vorn, dann geht es normal weiter */
+      tOffen.style.opacity = Math.min(1, p / .5);
+      tBild.style.transform = ruhig ? '' : `scale(${1 + Math.max(0, p - .3) * .35})`;
+      tSchwarz.style.opacity = 0;
+      tText.style.opacity = 1 - Math.min(1, p / .3);
+      tKopf.style.opacity = 1 - Math.min(1, p / .35);
+      document.body.classList.toggle('unterwegs', p > .25);
+      if (p >= .85 && !kuecheGetippt) { kuecheGetippt = true; tippe($('#kueche-titel')); }
+      return;
+    }
     const auf = Math.min(1, p / .35);
     tOffen.style.opacity = auf;
     const zoom = Math.max(0, (p - .3) / .7);
@@ -921,14 +937,15 @@ footer a:hover{color:var(--gelb)}
   /* ENTWURF: Varianten-Umschalter fuer die Woerter */
   const worte = $('#worte');
   if (worte) {
-    const gsS = $('.gs-scroll'); if (gsS) gsS.scrollLeft = (gsS.scrollWidth - gsS.clientWidth) / 2;
+    const gsS = $('.gs-scroll'); if (gsS) gsS.scrollLeft = 0;
+    const zeige = n => { if (!gsS || gsS.scrollWidth <= gsS.clientWidth + 4) return; const x = [10.1, 29.3, 51.4, 71.6, 89.2][n - 1] / 100 * gsS.scrollWidth; gsS.scrollTo({ left: x - gsS.clientWidth / 2, behavior: ruhig ? 'auto' : 'smooth' }); };
 
     /* Geschenke oeffnen: antippen oder nacheinander von selbst */
     const gs = $('.gs'); let angetippt = false, auto = null;
     const oeffne = n => { gs.classList.add('o' + n); const b = $(`.g[data-g="${n}"]`, gs); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Geschenk ' + n + ': ' + $('.w' + n, gs).textContent); };
     $$('.g', gs).forEach(b => b.addEventListener('click', () => { angetippt = true; const n = b.dataset.g; if (gs.classList.contains('o' + n)) { gs.classList.remove('o' + n); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Geschenk ' + n + ' öffnen'); } else oeffne(n); }));
     new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
-      let n = 1; auto = setTimeout(function weiter() { if (angetippt || n > 5) return; oeffne(n++); auto = setTimeout(weiter, 900); }, 3500);
+      let n = 1; auto = setTimeout(function weiter() { if (angetippt || n > 5) return; zeige(n); oeffne(n++); auto = setTimeout(weiter, 1300); }, 2500);
     }), { threshold: .25 }).observe(gs);
   }
 
