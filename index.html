@@ -488,15 +488,17 @@ footer a:hover{color:var(--gelb)}
         <img class="hg" src="bilder/kueche.webp" alt="Eine Küche bei Nacht: Küchenzeile mit warmem Licht, ein leicht abgerückter Stuhl, ein Tisch mit Tischdecke. An der Wand eine Uhr." loading="lazy">
         <div class="lichtkegel" aria-hidden="true"></div>
 
-        <div class="uhr" id="uhr" role="img" aria-label="Die Wanduhr zeigt viertel nach zwölf. Der Minutenzeiger ist das Wort PEER.">
+        <div class="uhr" id="uhr" role="img" aria-label="Die Wanduhr zeigt viertel nach zwölf. Der Stundenzeiger ist das Wort PEER.">
           <img src="bilder/uhr-ohne-zeiger.webp" alt="" loading="lazy">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <!-- Stundenzeiger knapp hinter der 12 -->
-            <g transform="rotate(7.5 50 50.6)"><rect x="48.3" y="31" width="3.4" height="20" rx="1.7" fill="#2a0530"/></g>
-            <!-- Minutenzeiger: das Wort PEER, zeigt auf die 3 -->
-            <g class="zeiger-peer">
-              <path d="M46 46.3 H80.5 L86 50.6 L80.5 54.9 H46 Q44 54.9 44 52.9 V48.3 Q44 46.3 46 46.3 Z" fill="#2a0530"/>
-              <text x="54" y="53.5" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="7.6" letter-spacing="1.6" fill="#fafc0b">PEER</text>
+            <!-- Minutenzeiger: zeigt auf die 3 -->
+            <rect x="49" y="49.3" width="34" height="2.6" rx="1.3" fill="#2a0530"/>
+            <!-- Stundenzeiger: das Wort PEER, knapp hinter der 12. Viertel nach Peer. -->
+            <g transform="rotate(-82.5 50 50.6)">
+              <g class="zeiger-peer">
+                <path d="M46 46.3 H75.5 L81 50.6 L75.5 54.9 H46 Q44 54.9 44 52.9 V48.3 Q44 46.3 46 46.3 Z" fill="#2a0530"/>
+                <text x="52.5" y="53.5" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="7.6" letter-spacing="1.6" fill="#fafc0b">PEER</text>
+              </g>
             </g>
             <circle cx="50" cy="50.6" r="2" fill="#a438c8"/>
           </svg>
