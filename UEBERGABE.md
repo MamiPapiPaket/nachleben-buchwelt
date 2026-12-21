@@ -12,7 +12,7 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 7. **Buch, Leseprobe, LOUxikon-Post** - Cover, Buchdaten, Vorbestellen, Newsletter-Block (`#louxikon-post`).
 
 ## Für den ITler: noch offen
-- **Bestellen**: fester Knopf oben rechts / mobil unten zeigt laut Skript auf `#buch`. „Nachleben vorbestellen“ zeigt vorerst auf https://tell-verlag.de, echten Link eintragen.
+- **Bestellen**: Nachleben ist noch nicht vorbestellbar. Bis dahin heißen die Knöpfe „Bescheid bekommen“ (fest oben rechts / mobil unten) und „Bescheid bekommen, wenn es losgeht“ (Buchbereich) und führen beide zur LOUxikon-Anmeldung `#louxikon-post`. Ab Vorbestell-Start: wieder „Buch vorbestellen“ auf `#buch` und „Nachleben vorbestellen“ mit echtem Bestelllink.
 - **Newsletter**: Knopf „LOUxikon-Post bekommen“ ist ein Platzhalter (`data-platzhalter`), Anmeldung anbinden.
 - **Leseprobe**: Datei fehlt noch. Sobald sie da ist als `downloads/leseprobe-viertel-nach.pdf` ablegen, dann lädt der Knopf sie automatisch.
 - **Lous Aufnahme (Telefon)**: als `audio/lou-telefon.mp3` ablegen. Bis dahin öffnet „Hörer abnehmen“ den Text.
