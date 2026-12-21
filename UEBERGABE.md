@@ -13,7 +13,8 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 
 ## Für den ITler: noch offen
 - **Bestellen**: Nachleben ist noch nicht vorbestellbar. Bis dahin heißen die Knöpfe „LOUxikon-Post bekommen“ (fest oben rechts / mobil unten) und „Erinnere mich, wenn es vorbestellbar ist“ (Buchbereich) und führen beide zur LOUxikon-Anmeldung `#louxikon-post`. Ab Vorbestell-Start: wieder „Buch vorbestellen“ auf `#buch` und „Nachleben vorbestellen“ mit echtem Bestelllink.
-- **Newsletter**: Knopf „LOUxikon-Post bekommen“ ist ein Platzhalter (`data-platzhalter`), Anmeldung anbinden.
+- **Newsletter**: Anmeldung ist angebunden (21.12.2026). Das Formular in `#louxikon-post` schickt an `/api/tell-me-more` (Weg `nachleben`) der Verlagsseite; Brevo trägt nach der Bestätigungsmail in die Listen 74 (LOUxikon-Post) und 69 (TELL me more) ein. Funktioniert nur unter tell-verlag.de/nachleben, nicht in der GitHub-Pages-Vorschau.
+- **Schriften**: Bebas Neue und Inter liegen lokal in `schrift/` (kein Google Fonts mehr). Bitte keine Google-Fonts-Links wieder einbauen.
 - **Leseprobe**: Datei fehlt noch. Sobald sie da ist als `downloads/leseprobe-viertel-nach.pdf` ablegen, dann lädt der Knopf sie automatisch.
 - **Lous Aufnahme (Telefon)**: als `audio/lou-telefon.mp3` ablegen. Bis dahin öffnet „Hörer abnehmen“ den Text.
 - **Postkarte**: `downloads/nachleben-postkarte.pdf` ist Sonjas Version (hellblau).

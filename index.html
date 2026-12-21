@@ -9,9 +9,7 @@
 <meta property="og:description" content="Peer ist tot. Aber aus dieser Familie ist er noch lange nicht verschwunden.">
 <meta property="og:image" content="bilder/cover.webp">
 <meta name="theme-color" content="#2a0530">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="schrift/schrift.css">
 <link rel="preload" as="image" href="bilder/tuer-zu.webp">
 <style>
 :root{
@@ -416,6 +414,21 @@ button.ding:hover,button.ding:focus-visible{animation:none;filter:drop-shadow(0 
 @media (max-width:760px){.umschlag{margin:0 auto}}
 .post h2{font-family:var(--titel);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:.95;color:var(--creme);margin-bottom:14px}
 .post p{max-width:52ch;margin-bottom:24px}
+/* Anmeldung LOUxikon-Post (Brevo, Double-Opt-in über /api/tell-me-more) */
+.lp-form{max-width:52ch}
+.lp-form label{display:block;font-size:14px;font-weight:500;color:var(--creme);margin-bottom:8px}
+.lp-zeile{display:flex;flex-wrap:wrap;gap:10px}
+.lp-zeile input[type=email]{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;font-weight:400;padding:13px 16px;border-radius:6px;border:1.5px solid var(--rand);background:rgba(34,4,42,.55);color:var(--text)}
+.lp-zeile input[type=email]::placeholder{color:var(--leise);opacity:.8}
+.lp-zeile input[type=email]:focus{border-color:var(--gelb);outline:none}
+.lp-zeile .knopf{border:0;cursor:pointer}
+.lp-zeile .knopf[disabled]{opacity:.7;cursor:wait;transform:none}
+.lp-falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.post p.lp-meldung{min-height:1.6em;margin:14px 0 0;font-weight:500;color:var(--creme)}
+.post p.lp-meldung:empty{display:none}
+.post p.lp-meldung.fehler{color:var(--gelb)}
+.post p.lp-klein{font-size:14px;line-height:1.55;color:var(--leise);margin:16px 0 0}
+.lp-klein a{color:var(--creme)}
 
 footer{padding:50px clamp(18px,5vw,80px) 60px;border-top:1px solid var(--rand);font-size:14px;color:var(--leise)}
 footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
@@ -779,8 +792,16 @@ footer a:hover{color:var(--gelb)}
       <div>
         <h2 class="einfahren rechts">Post aus dem LOUxikon</h2>
         <p>Der Autor Lou A. Probsthayn erfindet Wörter, wenn die vorhandenen nicht ausreichen. Hol Dir Einträge aus dem LOUxikon und erfahre, was es Neues zu Nachleben gibt.</p>
-        <!-- Newsletter-Anbindung macht der ITler. -->
-        <a class="knopf" href="#louxikon-post" data-platzhalter="Hier kommt die Anmeldung zur LOUxikon-Post hin.">LOUxikon-Post bekommen</a>
+        <form class="lp-form" id="lp-form" novalidate>
+          <label for="lp-mail">Deine E-Mail-Adresse</label>
+          <div class="lp-zeile">
+            <input id="lp-mail" name="email" type="email" required autocomplete="email" placeholder="name@beispiel.de">
+            <input class="lp-falle" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="knopf" type="submit" id="lp-senden">LOUxikon-Post bekommen</button>
+          </div>
+        </form>
+        <p class="lp-meldung" id="lp-meldung" role="status" aria-live="polite"></p>
+        <p class="lp-klein">Bis zum Erscheinen von Nachleben kommt die LOUxikon-Post etwa einmal pro Woche. Mit der Anmeldung bekommst Du auch „TELL me more“, den Newsletter des TELL. Verlags (etwa einmal im Monat). Du bekommst gleich eine Mail mit einem Link, mit dem Du die Anmeldung bestätigst. Wir sehen, ob Du die Mails öffnest und was Du anklickst. Abmelden geht jederzeit mit einem Klick. <a href="https://tell-verlag.de/datenschutz" target="_top">Datenschutz</a></p>
       </div>
     </div>
   </div>
@@ -1044,6 +1065,35 @@ footer a:hover{color:var(--gelb)}
     setTimeout(() => { karteZu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => karteZu.classList.add('da'))); }, 350);
   });
   drehen.addEventListener('click', () => { const g = karte.classList.toggle('gedreht'); drehen.setAttribute('aria-pressed', g); drehen.textContent = g ? 'Vorderseite zeigen' : 'Karte umdrehen'; });
+
+  /* ---------- LOUxikon-Post: Anmeldung mit Bestätigungsmail ---------- */
+  (() => {
+    const form = $('#lp-form'), meld = $('#lp-meldung'), knopf = $('#lp-senden');
+    if (!form) return;
+    const sag = (t, fehler) => { meld.textContent = t; meld.classList.toggle('fehler', !!fehler); };
+    const fehlt = 'Das hat nicht geklappt. Versuch es bitte später noch einmal.';
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const mail = form.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { sag('Bitte gib eine gültige E-Mail-Adresse ein.', true); return; }
+      knopf.disabled = true; knopf.textContent = 'Moment …'; sag('');
+      try {
+        const r = await fetch('/api/tell-me-more', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: mail, website: form.website.value, weg: 'nachleben' }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { form.hidden = true; sag(j.meldung || 'Jetzt liegt eine Mail in Deinem Postfach. Ein Klick auf den Link darin, und Du bist dabei.'); }
+        else sag(j.meldung || fehlt, true);
+      } catch { sag(fehlt, true); }
+      knopf.disabled = false; knopf.textContent = 'LOUxikon-Post bekommen';
+    });
+    // Nach dem Klick in der Bestätigungsmail kommt man mit ?angemeldet=1 zurück.
+    let such = location.search;
+    try { such = window.top.location.search || such; } catch {}
+    if (/[?&]angemeldet=1/.test(such)) {
+      form.hidden = true;
+      sag('Danke, Du bist dabei. Die erste Post aus dem LOUxikon ist schon unterwegs.');
+      setTimeout(() => $('#louxikon-post').scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+    }
+  })();
 
   /* ---------- Platzhalter-Links (fehlende Dateien) ---------- */
   $$('[data-platzhalter]').forEach(a => a.addEventListener('click', async e => {
