@@ -138,9 +138,9 @@ section{position:relative}
 .scrollzeichen{display:block;margin:14px auto 0;font-size:13px;color:var(--leise)}
 .scrollzeichen::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--leise),transparent);animation:tropfen 2s infinite}
 @keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:720px){.tuer-titel-oben{top:80px}.tuer-text{bottom:96px}
-  /* Handy: nur die Tuer geht auf, danach normal weiter zur Kueche */
-  #tuer{height:140vh;height:140svh}.tuer-kueche{display:none}}
+@media (max-width:720px){.tuer-titel-oben{top:max(112px,17svh)}.tuer-text{bottom:96px}
+  /* Handy: kein Sticky, die Tuer geht beim Wegscrollen auf, direkt danach kommt die Kueche */
+  #tuer{height:100vh;height:100svh}.tuer-buehne{position:relative}.tuer-kueche{display:none}}
 
 /* ---------- 2 Küche ---------- */
 #kueche{background:linear-gradient(var(--nacht),#2c0434 30%,#2c0434 70%,var(--nacht))}
@@ -862,7 +862,7 @@ footer a:hover{color:var(--gelb)}
   const tuer = $('#tuer'), tBild = $('#tuer-bild'), tOffen = $('.offen', tBild), tSchwarz = $('#tuer-schwarz'), tText = $('#tuer-text'), tKopf = $('#tuer-kopf'), tKueche = $('#tuer-kueche'), kueche = $('#kueche'), kSzene = $('#kueche-szene');
   let kuecheGetippt = false;
   function tuerScroll() {
-    const h = tuer.offsetHeight - innerHeight;
+    const h = innerWidth <= 720 ? innerHeight * .55 : tuer.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, scrollY / h));
     if (innerWidth <= 720) {
       /* Handy: Tuer oeffnet sich, ein kleiner Schritt nach vorn, dann geht es normal weiter */
