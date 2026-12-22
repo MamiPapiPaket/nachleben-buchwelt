@@ -1,6 +1,8 @@
-# Nachleben (Lou A. Probsthayn) - Buchwelt
+# Nachatmen (Lou A. Probsthayn) - Buchwelt
 
-Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) plus `bilder/`, `downloads/`, `audio/`. Kein Build nötig, läuft als statische Seite auf Vercel.
+> Titel seit 22.12.2026 „Nachatmen“ (vorher „Nachleben“). Repo-Name bleibt nachleben-buchwelt.
+
+Landingpage zum Roman „Nachatmen“, TELL Verlag. Eine Datei (`index.html`) plus `bilder/`, `downloads/`, `audio/`. Kein Build nötig, läuft als statische Seite auf Vercel.
 
 ## Aufbau (nach Skript von Sonja)
 1. **Die Tür** - Tür öffnet sich beim Scrollen, „Tritt ein“ führt in die Küche. Ton nur nach Klick auf „Ton an“ (Klingeln einmal, per Web Audio erzeugt).
@@ -12,12 +14,12 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 7. **Buch, Leseprobe, LOUxikon-Post** - Cover, Buchdaten, Vorbestellen, Newsletter-Block (`#louxikon-post`).
 
 ## Für den ITler: noch offen
-- **Bestellen**: Nachleben ist noch nicht vorbestellbar. Bis dahin heißen die Knöpfe „LOUxikon-Post bekommen“ (fest oben rechts / mobil unten) und „Erinnere mich, wenn es vorbestellbar ist“ (Buchbereich) und führen beide zur LOUxikon-Anmeldung `#louxikon-post`. Ab Vorbestell-Start: wieder „Buch vorbestellen“ auf `#buch` und „Nachleben vorbestellen“ mit echtem Bestelllink.
-- **Newsletter**: Anmeldung ist angebunden (21.12.2026). Das Formular in `#louxikon-post` schickt an `/api/tell-me-more` (Weg `nachleben`) der Verlagsseite; Brevo trägt nach der Bestätigungsmail in die Listen 74 (LOUxikon-Post) und 69 (TELL me more) ein. Funktioniert nur unter tell-verlag.de/nachleben, nicht in der GitHub-Pages-Vorschau.
+- **Bestellen**: Nachatmen ist noch nicht vorbestellbar. Bis dahin heißen die Knöpfe „LOUxikon-Post bekommen“ (fest oben rechts / mobil unten) und „Erinnere mich, wenn es vorbestellbar ist“ (Buchbereich) und führen beide zur LOUxikon-Anmeldung `#louxikon-post`. Ab Vorbestell-Start: wieder „Buch vorbestellen“ auf `#buch` und „Nachatmen vorbestellen“ mit echtem Bestelllink.
+- **Newsletter**: Anmeldung ist angebunden (21.12.2026). Das Formular in `#louxikon-post` schickt an `/api/tell-me-more` (Weg `nachatmen`) der Verlagsseite; Brevo trägt nach der Bestätigungsmail in die Listen 74 (LOUxikon-Post) und 69 (TELL me more) ein. Funktioniert nur unter tell-verlag.de/nachatmen, nicht in der GitHub-Pages-Vorschau.
 - **Schriften**: Bebas Neue und Inter liegen lokal in `schrift/` (kein Google Fonts mehr). Bitte keine Google-Fonts-Links wieder einbauen.
 - **Leseprobe**: Datei fehlt noch. Sobald sie da ist als `downloads/leseprobe-viertel-nach.pdf` ablegen, dann lädt der Knopf sie automatisch.
 - **Lous Aufnahme (Telefon)**: als `audio/lou-telefon.mp3` ablegen. Bis dahin öffnet „Hörer abnehmen“ den Text.
-- **Postkarte**: `downloads/nachleben-postkarte.pdf` ist Sonjas Version (hellblau).
+- **Postkarte**: `downloads/nachatmen-postkarte.pdf` ist Sonjas Version (hellblau).
 - **Impressum/Datenschutz** im Fuß zeigen auf tell-verlag.de/impressum und tell-verlag.de/datenschutz.
 - Erscheinungstermin steht nicht auf der Seite (noch unbekannt).
 
@@ -28,7 +30,7 @@ Landingpage zum Roman „Nachleben“, TELL Verlag. Eine Datei (`index.html`) pl
 - Helen ist die Marten-Figur, etwas kleiner und heller.
 
 ## Vorschau lokal
-Der Desktop-Ordner ist für den Vorschau-Server gesperrt (macOS). Vorschau läuft aus einer Kopie in `~/.vorschau/nachleben` (Port 8834). Nach Änderungen: `rsync -a --delete ~/Desktop/Nachleben-Buchwelt/seite/ ~/.vorschau/nachleben/`
+Der Desktop-Ordner ist für den Vorschau-Server gesperrt (macOS). Vorschau läuft aus einer Kopie in `~/.vorschau/nachatmen` (Port 8834). Nach Änderungen: `rsync -a --delete ~/Desktop/Nachatmen-Buchwelt/seite/ ~/.vorschau/nachatmen/`
 
 ## Links für die Newsletter-Buttons
 Die Newsletterstrecke (liegt in `../Von Sonja /Newsletterstrecke_Nachleben.md`) verlinkt auf die Seite. Diese Adressen springen direkt an die richtige Stelle, manche öffnen den Gegenstand gleich:
@@ -37,14 +39,14 @@ Die Newsletterstrecke (liegt in `../Von Sonja /Newsletterstrecke_Nachleben.md`) 
 |---|---|---|
 | 01 Weltkommen | Ins Wörterzimmer | `#woerterzimmer` |
 | 02 Hauptschweigen | Das LOUxikon entdecken | `#woerterzimmer` |
-| 03 Die Postkarte | Postkarte zum Ausdrucken herunterladen | `downloads/nachleben-postkarte.pdf` (oder `#postkarte` für den Briefkasten) |
+| 03 Die Postkarte | Postkarte zum Ausdrucken herunterladen | `downloads/nachatmen-postkarte.pdf` (oder `#postkarte` für den Briefkasten) |
 | 04 alltagen | Mehr Wörter entdecken | `#woerterzimmer` |
 | 05 Wählscheibentelefon | Hörer abnehmen | `#telefon` (öffnet das Telefon mit Hörer-Knopf und Text) |
 | 06 Kammer der Geschenke | In die Kammer schauen | `#paket` (öffnet das Paket) oder `#kammer` |
-| 07 Sinnflut | LOUxikon-Auszug herunterladen | `downloads/louxikon-auszug.pdf` (unter tell-verlag.de: `/nachleben/downloads/louxikon-auszug.pdf`) |
+| 07 Sinnflut | LOUxikon-Auszug herunterladen | `downloads/louxikon-auszug.pdf` (unter tell-verlag.de: `/nachatmen/downloads/louxikon-auszug.pdf`) |
 | 08 Leseprobe | Leseprobe herunterladen | `#leseprobe` |
 | 09 Familienbrett | Das Familienbrett ausprobieren | `#familienbrett` (Touch, Tastatur und Ziehen gehen) |
-| 10 Vorbestellung | Nachleben vorbestellen | echter Bestelllink, sonst `#vorbestellen` |
+| 10 Vorbestellung | Nachatmen vorbestellen | echter Bestelllink, sonst `#vorbestellen` |
 
 Weitere: `#tasse`, `#toaster`, `#uhr`.
 
