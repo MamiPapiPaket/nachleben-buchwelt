@@ -41,7 +41,7 @@ Die Newsletterstrecke (liegt in `../Von Sonja /Newsletterstrecke_Nachleben.md`) 
 | 04 alltagen | Mehr Wörter entdecken | `#woerterzimmer` |
 | 05 Wählscheibentelefon | Hörer abnehmen | `#telefon` (öffnet das Telefon mit Hörer-Knopf und Text) |
 | 06 Kammer der Geschenke | In die Kammer schauen | `#paket` (öffnet das Paket) oder `#kammer` |
-| 07 Sinnflut | LOUxikon-Auszug herunterladen | PDF, gehört nicht zur Seite |
+| 07 Sinnflut | LOUxikon-Auszug herunterladen | `downloads/louxikon-auszug.pdf` (unter tell-verlag.de: `/nachleben/downloads/louxikon-auszug.pdf`) |
 | 08 Leseprobe | Leseprobe herunterladen | `#leseprobe` |
 | 09 Familienbrett | Das Familienbrett ausprobieren | `#familienbrett` (Touch, Tastatur und Ziehen gehen) |
 | 10 Vorbestellung | Nachleben vorbestellen | echter Bestelllink, sonst `#vorbestellen` |
