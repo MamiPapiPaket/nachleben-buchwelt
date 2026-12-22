@@ -1103,7 +1103,7 @@ footer a:hover{color:var(--gelb)}
     try { such = window.top.location.search || such; } catch {}
     if (/[?&]angemeldet=1/.test(such)) {
       form.hidden = true;
-      sag('Danke, Du bist dabei. Die erste Post aus dem LOUxikon ist schon unterwegs.');
+      sag('Danke, Du bist dabei. Ab jetzt kommt die LOUxikon-Post zu Dir.');
       setTimeout(() => $('#louxikon-post').scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
     }
   })();
